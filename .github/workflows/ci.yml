@@ -1,0 +1,87 @@
+name: CI
+
+on:
+  push:
+    branches: ["main", "arena/**"]
+  pull_request:
+
+# Least privilege: the workflow only needs to read the repository.
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-test:
+    name: Typecheck, test, build
+    runs-on: ubuntu-latest
+    env:
+      # Test-only values. They are generated here, never stored as secrets, and
+      # have no effect outside the job.
+      APP_SECRET: ci-only-secret-value-that-is-long-enough
+      APP_ENCRYPTION_KEY: BwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwc=
+      ADMIN_BOOTSTRAP_TOKEN: ci-bootstrap-token-not-a-real-secret
+      NEXT_PUBLIC_SITE_URL: https://unheard.example
+      SEED_DEMO_DATA: "true"
+      PGLITE_DATA_DIR: memory://
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Apply migrations to a fresh database
+        run: npm run db:migrate
+
+      - name: Unit and integration tests
+        run: npm test
+
+      - name: Production build
+        run: npm run build
+
+  # A second job proves the migrations work on real PostgreSQL, which is what
+  # production uses. The service container is throwaway.
+  migrations-on-postgres:
+    name: Migrations on PostgreSQL 16
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: unheard_ci
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      DATABASE_URL: postgres://postgres:postgres@localhost:5432/unheard_ci
+      APP_SECRET: ci-only-secret-value-that-is-long-enough
+      APP_ENCRYPTION_KEY: BwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwc=
+      NEXT_PUBLIC_SITE_URL: https://unheard.example
+      SEED_DEMO_DATA: "true"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Extensions required by the schema
+        run: >-
+          PGPASSWORD=postgres psql -h localhost -U postgres -d unheard_ci -c
+          'create extension if not exists pg_trgm; create extension if not exists unaccent;'
+      - name: Migrate and seed
+        run: npm run db:migrate && npm run db:seed

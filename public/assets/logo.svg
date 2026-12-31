@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  PLACEHOLDER MARK — not a real logo.
+
+  The organisation has not supplied brand artwork. This geometric placeholder
+  exists only so <img>/favicon references resolve; replace it with the approved
+  logo before launch. The in-app header uses the inline LogoMark component in
+  src/components/logo.tsx, which contains the same neutral mark.
+
+  Requirements for the replacement:
+    - square viewBox (any size >= 512 for app icons)
+    - no text (wordmarks do not scale to favicon sizes)
+    - must meet WCAG 2.2 AA contrast against both light (#f6f3ec) and dark
+      (#12130f) backgrounds, or ship light/dark variants
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Unheard India placeholder mark">
+  <rect width="64" height="64" rx="14" fill="#1d3a33"/>
+  <path d="M18 42V22h5v20zm11 0V22h5l7 12V22h5v20h-5l-7-12v12z" fill="#e9e3d6"/>
+  <circle cx="46" cy="46" r="4" fill="#c2542f"/>
+</svg>

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Unheard India: the country beyond the headline</title>
-  <meta name="description" content="A living atlas of crafts, languages and everyday work from across India, mapped region by region.">
+  <meta name="description" content="A living atlas of crafts, festivals, kitchens, languages and everyday work from across India, mapped region by region.">
   <meta name="theme-color" content="#FFF3DE">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -31,8 +31,10 @@
       </a>
       <nav class="primary-nav" aria-label="Primary">
         <a href="#regions">Regions</a>
+        <a href="#festivals">Festivals</a>
         <a href="#atlas">Stories</a>
-        <a href="#languages">Languages</a>
+        <a href="#kitchen">Kitchen</a>
+        <a href="#gallery">Gallery</a>
         <a href="#contribute">Contribute</a>
       </nav>
       <a class="btn btn-small" href="#contribute">Add a voice</a>
@@ -45,14 +47,14 @@
       <div class="container hero-grid">
         <div class="hero-copy">
           <h1 id="hero-title">The India the headlines skip.</h1>
-          <p class="hero-lede">A living atlas of crafts, languages and everyday work.</p>
+          <p class="hero-lede">A living atlas of crafts, festivals, kitchens and everyday work.</p>
           <div class="hero-actions">
             <a class="btn" href="#regions">Explore regions</a>
             <a class="btn btn-ghost" href="#contribute">Share what you know</a>
           </div>
         </div>
 
-        <div class="hero-visual" aria-hidden="false">
+        <div class="hero-visual">
           <div class="sun" aria-hidden="true"></div>
           <div class="orbit" aria-hidden="true">
             <span>Bagru</span><span>Dhemaji</span><span>Satara</span><span>Kutch</span><span>Kannur</span><span>Leh</span>
@@ -82,6 +84,7 @@
 
         <div class="bento">
           <button type="button" class="tile tile-big tile-indigo" data-story="bagru">
+            <img class="tile-photo" src="public/images/story-bagru.jpg" alt="Hand-carved wooden printing blocks beside folded indigo cotton" loading="lazy">
             <span class="tile-index">01</span>
             <span class="tile-place">Rajasthan</span>
             <span class="tile-name">Bagru</span>
@@ -89,6 +92,7 @@
             <span class="tile-arrow"><svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </button>
           <button type="button" class="tile tile-saffron" data-story="assam">
+            <img class="tile-photo" src="public/images/img-tea.jpg" alt="Rows of green tea bushes under morning mist in Assam" loading="lazy">
             <span class="tile-index">02</span>
             <span class="tile-place">Assam</span>
             <span class="tile-name">Dhemaji</span>
@@ -96,6 +100,7 @@
             <span class="tile-arrow"><svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </button>
           <button type="button" class="tile tile-teal" data-story="satara">
+            <img class="tile-photo" src="public/images/story-maharashtra.jpg" alt="Red chillies and millet drying on a jute mat on a sunlit terrace" loading="lazy">
             <span class="tile-index">03</span>
             <span class="tile-place">Maharashtra</span>
             <span class="tile-name">Satara</span>
@@ -103,6 +108,7 @@
             <span class="tile-arrow"><svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </button>
           <button type="button" class="tile tile-magenta" data-story="kutch">
+            <img class="tile-photo" src="public/images/img-rann.jpg" alt="The white salt plain of the Rann of Kutch at dusk" loading="lazy">
             <span class="tile-index">04</span>
             <span class="tile-place">Gujarat</span>
             <span class="tile-name">Kutch</span>
@@ -110,6 +116,7 @@
             <span class="tile-arrow"><svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </button>
           <button type="button" class="tile tile-marigold" data-story="kannur">
+            <img class="tile-photo" src="public/images/img-backwaters.jpg" alt="A wooden houseboat on a still backwater lined with coconut palms" loading="lazy">
             <span class="tile-index">05</span>
             <span class="tile-place">Kerala</span>
             <span class="tile-name">Kannur</span>
@@ -117,12 +124,48 @@
             <span class="tile-arrow"><svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </button>
           <button type="button" class="tile tile-green" data-story="leh">
+            <img class="tile-photo" src="public/images/img-ladakh.jpg" alt="A whitewashed monastery on a ridge with prayer flags in the Ladakh desert" loading="lazy">
             <span class="tile-index">06</span>
             <span class="tile-place">Ladakh</span>
             <span class="tile-name">Leh</span>
             <span class="tile-desc">Looms moved indoors when the cold arrives.</span>
             <span class="tile-arrow"><svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </button>
+        </div>
+      </div>
+    </section>
+
+    <div class="motif-divider" aria-hidden="true"></div>
+
+    <!-- Festivals -->
+    <section class="festivals" id="festivals" aria-labelledby="festivals-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="festivals-title">Festivals, weddings and the days in between</h2>
+          <p>Celebration is where a region shows its colours most loudly, and where its small rituals survive.</p>
+        </div>
+        <div class="festival-grid">
+          <article class="festival festival-big">
+            <img src="public/images/img-holi.jpg" alt="Heaps of bright gulal powder in brass bowls on a sunlit step" width="1200" height="800" loading="lazy">
+            <div class="festival-body">
+              <h3>Holi</h3>
+              <p>Gulal in every colour, spilled onto steps, courtyards and anyone who walks past. Spring in the north, and a week that ignores rank.</p>
+            </div>
+          </article>
+          <article class="festival">
+            <img src="public/images/img-kolam.jpg" alt="A white rice-flour kolam pattern on an earthen doorstep" width="900" height="900" loading="lazy">
+            <div class="festival-body">
+              <h3>Pongal and Onam</h3>
+              <p>Kolams drawn fresh each morning in rice flour, washed away by the day’s traffic and drawn again.</p>
+            </div>
+          </article>
+          <article class="festival">
+            <img src="public/images/img-mehndi.jpg" alt="Intricate henna mehndi patterns on an open palm with a marigold sprig" width="900" height="900" loading="lazy">
+            <div class="festival-body">
+              <h3>Weddings and mehndi</h3>
+              <p>Henna patterns take hours and fade in weeks. Families keep the designs in their own hands long after they’re gone.</p>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -177,8 +220,8 @@
             </div>
           </article>
 
-          <article class="card card-art art-magenta" data-cat="craft">
-            <div class="card-art-glyph" lang="gu" aria-hidden="true">કચ્છ</div>
+          <article class="card" data-cat="craft">
+            <div class="card-media"><img src="public/images/img-rann.jpg" alt="The white salt plain of the Rann of Kutch at dusk" width="900" height="700" loading="lazy"></div>
             <div class="card-body">
               <h3><button type="button" class="card-title" data-story="kutch">The bell in the lane</button></h3>
               <p class="card-meta">Kutch, Gujarat</p>
@@ -186,8 +229,8 @@
             </div>
           </article>
 
-          <article class="card card-art art-teal" data-cat="language">
-            <div class="card-art-glyph" lang="ml" aria-hidden="true">കണ്ണൂർ</div>
+          <article class="card" data-cat="language">
+            <div class="card-media"><img src="public/images/img-backwaters.jpg" alt="A wooden houseboat on a still backwater lined with coconut palms" width="900" height="700" loading="lazy"></div>
             <div class="card-body">
               <h3><button type="button" class="card-title" data-story="kannur">Two scripts on one wall</button></h3>
               <p class="card-meta">Kannur, Kerala</p>
@@ -195,8 +238,8 @@
             </div>
           </article>
 
-          <article class="card card-art art-green" data-cat="craft">
-            <div class="card-art-glyph" lang="hi" aria-hidden="true">ऊन</div>
+          <article class="card" data-cat="craft">
+            <div class="card-media"><img src="public/images/img-ladakh.jpg" alt="A whitewashed monastery on a ridge with prayer flags in the Ladakh desert" width="900" height="700" loading="lazy"></div>
             <div class="card-body">
               <h3><button type="button" class="card-title" data-story="leh">Looms in the cold</button></h3>
               <p class="card-meta">Leh, Ladakh</p>
@@ -205,6 +248,61 @@
           </article>
         </div>
         <p class="empty-state" id="empty-state" hidden>No notes under this theme yet. More are being gathered.</p>
+      </div>
+    </section>
+
+    <!-- Kitchen -->
+    <section class="kitchen" id="kitchen" aria-labelledby="kitchen-title">
+      <div class="container kitchen-grid">
+        <div class="kitchen-copy">
+          <h2 id="kitchen-title">Food is the quickest way into a place.</h2>
+          <p>A thali is a map of a region in small steel bowls: lentils from one district, pickle from another, bread that depends on the water.</p>
+          <ul class="dish-list" aria-label="Dishes and drinks">
+            <li>Dal and sabzi</li>
+            <li>Roti and rice</li>
+            <li>Raita and pickle</li>
+            <li>Masala chai</li>
+          </ul>
+          <a class="btn btn-ghost" href="#contribute">Tell us a recipe from your town</a>
+        </div>
+        <div class="kitchen-mosaic">
+          <figure class="mosaic-big">
+            <img src="public/images/img-thali.jpg" alt="A thali on a banana leaf with dal, sabzi, rice, chapati and pickle" width="1200" height="900" loading="lazy">
+            <figcaption>Thali on a banana leaf</figcaption>
+          </figure>
+          <figure class="mosaic-small">
+            <img src="public/images/img-chai.jpg" alt="Masala chai in terracotta kulhads beside cardamom and cinnamon" width="900" height="900" loading="lazy">
+            <figcaption>Chai in clay cups</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery -->
+    <section class="gallery" id="gallery" aria-labelledby="gallery-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="gallery-title">Light, stone and water</h2>
+          <p>Places that shape the days of the people who live in them.</p>
+        </div>
+        <div class="gallery-grid">
+          <figure class="g-wide">
+            <img src="public/images/img-jaali.jpg" alt="Carved sandstone jaali screen casting patterned light on a stone floor" width="1200" height="800" loading="lazy">
+            <figcaption>Jaali screens, sandstone and sun</figcaption>
+          </figure>
+          <figure class="g-tall">
+            <img src="public/images/img-tea.jpg" alt="Tea bushes in rolling rows under morning mist" width="900" height="1200" loading="lazy">
+            <figcaption>Tea gardens at dawn</figcaption>
+          </figure>
+          <figure class="g-sq">
+            <img src="public/images/img-ladakh.jpg" alt="Prayer flags and a monastery in the Ladakh desert" width="900" height="900" loading="lazy">
+            <figcaption>High desert, prayer flags</figcaption>
+          </figure>
+          <figure class="g-sq">
+            <img src="public/images/img-rann.jpg" alt="The salt plain of the Rann of Kutch under a pastel dusk" width="900" height="900" loading="lazy">
+            <figcaption>The white Rann at dusk</figcaption>
+          </figure>
+        </div>
       </div>
     </section>
 
@@ -275,6 +373,31 @@
         </div>
       </div>
     </section>
+
+    <!-- FAQ -->
+    <section class="faq" aria-labelledby="faq-title">
+      <div class="container faq-grid">
+        <h2 id="faq-title">About the archive</h2>
+        <div class="faq-list">
+          <details>
+            <summary>Who writes the field notes?</summary>
+            <p>Notes are drafted from reporting and from contributions. Every note names the place and the language it was heard in, and is checked with the people it describes before it is published.</p>
+          </details>
+          <details>
+            <summary>Why are some scripts shown without translation?</summary>
+            <p>A word in its own script carries more than its English meaning. Translations sit beside the original, so readers who know the script can read it first.</p>
+          </details>
+          <details>
+            <summary>Can I send a correction?</summary>
+            <p>Yes. Use the contribute form and describe what is wrong. Corrections are read and acknowledged, and the note is updated where the change is confirmed.</p>
+          </details>
+          <details>
+            <summary>Is the form sent anywhere?</summary>
+            <p>No. In this version the form only prepares a note in your browser. You copy it and pass it on yourself.</p>
+          </details>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
@@ -285,8 +408,10 @@
       </div>
       <nav class="footer-nav" aria-label="Footer">
         <a href="#regions">Regions</a>
+        <a href="#festivals">Festivals</a>
         <a href="#atlas">Stories</a>
-        <a href="#languages">Languages</a>
+        <a href="#kitchen">Kitchen</a>
+        <a href="#gallery">Gallery</a>
         <a href="#contribute">Contribute</a>
       </nav>
       <p class="colophon">An independent archive of everyday India. Set in Bricolage Grotesque, Inter and Noto Sans Devanagari.</p>

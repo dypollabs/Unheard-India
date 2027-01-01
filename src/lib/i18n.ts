@@ -188,7 +188,7 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
       copyrightNote: 'Unheard India. Public-interest archive record. Legal review pending prior to live launch.',
     },
     demoBanner:
-      'Demonstration mode: displaying 6 clearly labelled synthetic fixture records because live Neon case records are not yet connected. Set ALLOW_DEMO_FIXTURES=false in production.',
+      'Demonstration mode: showing 6 clearly labelled synthetic fixture records because no live published records are loaded yet. Set ALLOW_DEMO_FIXTURES=false to disable.',
   },
   hi: {
     brandName: 'अनहर्ड इंडिया',
@@ -283,7 +283,7 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
       copyrightNote: 'अनहर्ड इंडिया। जनहित अभिलेखागार। लाइव प्रकाशन से पूर्व कानूनी समीक्षा लंबित।',
     },
     demoBanner:
-      'डेमो मोड: लाइव Neon डेटाबेस जुड़ा न होने के कारण 6 स्पष्ट रूप से चिह्नित प्रतीकात्मक नमूना अभिलेख दिखाए जा रहे हैं।',
+      'डेमो मोड: अभी कोई लाइव प्रकाशित अभिलेख लोड न होने के कारण 6 स्पष्ट रूप से चिह्नित प्रतीकात्मक नमूना अभिलेख दिखाए जा रहे हैं। बंद करने के लिए ALLOW_DEMO_FIXTURES=false सेट करें।',
   },
 };
 

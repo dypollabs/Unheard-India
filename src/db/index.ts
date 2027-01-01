@@ -29,8 +29,9 @@ export function shouldUseDemoFixtures(): boolean {
   if (process.env.ALLOW_DEMO_FIXTURES === 'true') {
     return true;
   }
-  // Safe default: non-production allows clearly-labelled demo fixtures when DB is unset.
-  return process.env.NODE_ENV !== 'production';
+  // Show clearly labelled demo fixtures with the banner until real published records exist
+  // or the owner explicitly sets ALLOW_DEMO_FIXTURES=false in production.
+  return true;
 }
 
 export function isRelationMissingError(error: unknown): boolean {

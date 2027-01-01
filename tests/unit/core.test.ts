@@ -126,4 +126,23 @@ describe('Database schema error classification', () => {
     expect(isRelationMissingError(new Error('timeout'))).toBe(false);
     expect(isRelationMissingError(null)).toBe(false);
   });
+
+  it('disables demo fixture fallback only when ALLOW_DEMO_FIXTURES=false', async () => {
+    const { shouldUseDemoFixtures } = await import('@/db');
+    const prevFlag = process.env.ALLOW_DEMO_FIXTURES;
+    try {
+      delete process.env.ALLOW_DEMO_FIXTURES;
+      expect(shouldUseDemoFixtures()).toBe(true);
+      process.env.ALLOW_DEMO_FIXTURES = 'true';
+      expect(shouldUseDemoFixtures()).toBe(true);
+      process.env.ALLOW_DEMO_FIXTURES = 'false';
+      expect(shouldUseDemoFixtures()).toBe(false);
+    } finally {
+      if (prevFlag === undefined) {
+        delete process.env.ALLOW_DEMO_FIXTURES;
+      } else {
+        process.env.ALLOW_DEMO_FIXTURES = prevFlag;
+      }
+    }
+  });
 });

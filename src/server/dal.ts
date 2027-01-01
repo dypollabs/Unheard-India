@@ -1,3 +1,4 @@
+import { cache } from 'react';
 import { desc, eq } from 'drizzle-orm';
 import { getDb, isRelationMissingError, schema, shouldUseDemoFixtures } from '@/db';
 import {
@@ -56,7 +57,7 @@ function buildBanner(mode: DataSourceBanner['mode'], asOf: string): DataSourceBa
       mode,
       asOf,
       isDemoData: true,
-      message: 'Illustrative demo fixture mode. No live Neon case records are connected.',
+      message: 'Illustrative demo fixture mode. No live published case records are loaded yet.',
     };
   }
   return {
@@ -67,23 +68,18 @@ function buildBanner(mode: DataSourceBanner['mode'], asOf: string): DataSourceBa
   };
 }
 
-export async function getDataSourceBanner(): Promise<DataSourceBanner> {
-  const db = getDb();
-  const now = new Date().toISOString();
-  if (db) {
-    return buildBanner('postgres', now);
-  }
+function demoFallbackCases(): { mode: DataSourceBanner['mode']; cases: PublicCaseRecord[] } {
   if (shouldUseDemoFixtures()) {
-    return buildBanner('demo_fixtures', '2026-11-18T10:30:00Z');
+    return { mode: 'demo_fixtures', cases: DEMO_CASES };
   }
-  return buildBanner('empty_production', now);
+  return { mode: 'empty_production', cases: [] };
 }
 
 /**
- * Returns strictly published public DTOs. Drafts, private notes, sensitivity rationales,
- * internal priority scores, and submission records are never exposed here.
+ * Loads strictly published public DTOs along with their true provenance mode
+ * (cached per request so layout banner and page content always agree).
  */
-export async function listPublishedCases(): Promise<PublicCaseRecord[]> {
+const loadPublishedCasesState = cache(async (): Promise<{ mode: DataSourceBanner['mode']; cases: PublicCaseRecord[] }> => {
   const db = getDb();
   if (db) {
     try {
@@ -116,7 +112,7 @@ export async function listPublishedCases(): Promise<PublicCaseRecord[]> {
       const mediaById = new Map(allMedia.map((m) => [m.id, m]));
       const caseTitleById = new Map(rows.map((r) => [r.caseId, r.titleEn]));
 
-      return rows.map((r) => {
+      const mapped: PublicCaseRecord[] = rows.map((r) => {
         const media = r.coverMediaId ? mediaById.get(r.coverMediaId) : undefined;
         const caseLocRows = allCaseLocs.filter((cl) => cl.caseId === r.caseId).sort((a, b) => a.routeOrder - b.routeOrder);
         const mappedLocations = caseLocRows
@@ -348,14 +344,30 @@ export async function listPublishedCases(): Promise<PublicCaseRecord[]> {
           limitationsNote: { en: r.limitationsEn, hi: r.limitationsHi },
         };
       });
-    }
-    return [];
+      return { mode: 'postgres', cases: mapped };
+      }
+      return demoFallbackCases();
     } catch (error) {
-      return handleUnmigratedRead(error, 'cases', []);
+      return handleUnmigratedRead(error, 'cases', demoFallbackCases());
     }
   }
 
-  return shouldUseDemoFixtures() ? DEMO_CASES : [];
+  return demoFallbackCases();
+});
+
+export async function getDataSourceBanner(): Promise<DataSourceBanner> {
+  const state = await loadPublishedCasesState();
+  const asOf = state.mode === 'demo_fixtures' ? '2026-11-18T10:30:00Z' : new Date().toISOString();
+  return buildBanner(state.mode, asOf);
+}
+
+/**
+ * Returns strictly published public DTOs. Drafts, private notes, sensitivity rationales,
+ * internal priority scores, and submission records are never exposed here.
+ */
+export async function listPublishedCases(): Promise<PublicCaseRecord[]> {
+  const state = await loadPublishedCasesState();
+  return state.cases;
 }
 
 export async function getPublishedCaseById(rawId: string): Promise<PublicCaseRecord | null> {
@@ -365,33 +377,42 @@ export async function getPublishedCaseById(rawId: string): Promise<PublicCaseRec
 }
 
 export async function listCategories(): Promise<CategoryRecord[]> {
-  const cases = await listPublishedCases();
+  const state = await loadPublishedCasesState();
+  const cases = state.cases;
+  const fallback =
+    state.mode === 'demo_fixtures'
+      ? DEMO_CATEGORIES.map((cat) => ({
+          ...cat,
+          caseCount: cases.filter((c) => c.categorySlugs.includes(cat.slug)).length,
+        }))
+      : [];
   const db = getDb();
   if (db) {
     try {
       const rows = await db.select().from(schema.categories).where(eq(schema.categories.isActive, true));
-      return rows
-        .sort((a, b) => a.sortOrder - b.sortOrder)
-        .map((r) => ({
-          slug: r.slug,
-          name: { en: r.nameEn, hi: r.nameHi },
-          description: { en: r.descriptionEn, hi: r.descriptionHi },
-          imagePath: r.imagePath,
-          accentToken: (r.accentToken as 'saffron' | 'green' | 'indigo') || 'saffron',
-          caseCount: cases.filter((c) => c.categorySlugs.includes(r.slug)).length,
-        }));
+      if (rows.length > 0) {
+        return rows
+          .sort((a, b) => a.sortOrder - b.sortOrder)
+          .map((r) => ({
+            slug: r.slug,
+            name: { en: r.nameEn, hi: r.nameHi },
+            description: { en: r.descriptionEn, hi: r.descriptionHi },
+            imagePath: r.imagePath,
+            accentToken: (r.accentToken as 'saffron' | 'green' | 'indigo') || 'saffron',
+            caseCount: cases.filter((c) => c.categorySlugs.includes(r.slug)).length,
+          }));
+      }
+      return fallback;
     } catch (error) {
-      return handleUnmigratedRead(error, 'categories', []);
+      return handleUnmigratedRead(error, 'categories', fallback);
     }
   }
-  if (!shouldUseDemoFixtures()) return [];
-  return DEMO_CATEGORIES.map((cat) => ({
-    ...cat,
-    caseCount: cases.filter((c) => c.categorySlugs.includes(cat.slug)).length,
-  }));
+  return fallback;
 }
 
 export async function listPeople(): Promise<PersonRecord[]> {
+  const state = await loadPublishedCasesState();
+  const fallback = state.mode === 'demo_fixtures' ? DEMO_PEOPLE : [];
   const db = getDb();
   if (db) {
     try {
@@ -399,22 +420,25 @@ export async function listPeople(): Promise<PersonRecord[]> {
         db.select().from(schema.people).where(eq(schema.people.isPublic, true)),
         db.select().from(schema.casePeople),
       ]);
-      return rows.map((p) => ({
-        id: p.id,
-        slug: p.slug,
-        fullName: p.fullName,
-        documentedRole: p.documentedRole,
-        biography: { en: p.biographyEn, hi: p.biographyHi },
-        biographySources: p.biographySources,
-        caseIds: cpRows.filter((cp) => cp.personId === p.id).map((cp) => cp.caseId),
-        relatedEventIds: [],
-        isDemoFixture: p.isDemoFixture,
-      }));
+      if (rows.length > 0) {
+        return rows.map((p) => ({
+          id: p.id,
+          slug: p.slug,
+          fullName: p.fullName,
+          documentedRole: p.documentedRole,
+          biography: { en: p.biographyEn, hi: p.biographyHi },
+          biographySources: p.biographySources,
+          caseIds: cpRows.filter((cp) => cp.personId === p.id).map((cp) => cp.caseId),
+          relatedEventIds: [],
+          isDemoFixture: p.isDemoFixture,
+        }));
+      }
+      return fallback;
     } catch (error) {
-      return handleUnmigratedRead(error, 'people', []);
+      return handleUnmigratedRead(error, 'people', fallback);
     }
   }
-  return shouldUseDemoFixtures() ? DEMO_PEOPLE : [];
+  return fallback;
 }
 
 export async function getPersonBySlug(slug: string): Promise<PersonRecord | null> {
@@ -423,48 +447,58 @@ export async function getPersonBySlug(slug: string): Promise<PersonRecord | null
 }
 
 export async function listDocuments(): Promise<DocumentRecord[]> {
+  const state = await loadPublishedCasesState();
+  const fallback = state.mode === 'demo_fixtures' ? DEMO_DOCUMENTS : [];
   const db = getDb();
   if (db) {
     try {
       const rows = await db.select().from(schema.documents).where(eq(schema.documents.isPublic, true));
-      return rows.map((d) => ({
-        id: d.id,
-        title: d.title,
-        documentType: d.documentType,
-        issuingAuthority: d.issuingAuthority,
-        publishedDate: d.publishedDate,
-        externalUrl: d.externalUrl,
-        accessLimitation: d.accessLimitation,
-        attribution: d.attribution,
-        caseIds: d.caseIds,
-        stateSlugs: d.stateSlugs,
-        isDemoFixture: d.isDemoFixture,
-      }));
+      if (rows.length > 0) {
+        return rows.map((d) => ({
+          id: d.id,
+          title: d.title,
+          documentType: d.documentType,
+          issuingAuthority: d.issuingAuthority,
+          publishedDate: d.publishedDate,
+          externalUrl: d.externalUrl,
+          accessLimitation: d.accessLimitation,
+          attribution: d.attribution,
+          caseIds: d.caseIds,
+          stateSlugs: d.stateSlugs,
+          isDemoFixture: d.isDemoFixture,
+        }));
+      }
+      return fallback;
     } catch (error) {
-      return handleUnmigratedRead(error, 'documents', []);
+      return handleUnmigratedRead(error, 'documents', fallback);
     }
   }
-  return shouldUseDemoFixtures() ? DEMO_DOCUMENTS : [];
+  return fallback;
 }
 
 export async function listFaqs(): Promise<FaqEntry[]> {
+  const state = await loadPublishedCasesState();
+  const fallback = state.mode === 'demo_fixtures' ? DEMO_FAQS : [];
   const db = getDb();
   if (db) {
     try {
       const rows = await db.select().from(schema.faqItems);
-      return rows
-        .sort((a, b) => a.sortOrder - b.sortOrder)
-        .map((f) => ({
-          id: f.id,
-          topic: f.topic as FaqEntry['topic'],
-          question: { en: f.questionEn, hi: f.questionHi },
-          answer: { en: f.answerEn, hi: f.answerHi },
-        }));
+      if (rows.length > 0) {
+        return rows
+          .sort((a, b) => a.sortOrder - b.sortOrder)
+          .map((f) => ({
+            id: f.id,
+            topic: f.topic as FaqEntry['topic'],
+            question: { en: f.questionEn, hi: f.questionHi },
+            answer: { en: f.answerEn, hi: f.answerHi },
+          }));
+      }
+      return fallback;
     } catch (error) {
-      return handleUnmigratedRead(error, 'faq_items', []);
+      return handleUnmigratedRead(error, 'faq_items', fallback);
     }
   }
-  return shouldUseDemoFixtures() ? DEMO_FAQS : [];
+  return fallback;
 }
 
 export async function getActiveHeatmapFormula(): Promise<HeatmapFormula> {

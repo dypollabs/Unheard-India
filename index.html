@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unheard India: an archive of everyday voices</title>
+  <meta name="description" content="Field notes, oral histories and small craft from the towns, languages and workshops the headlines skip.">
+  <meta name="theme-color" content="#F4EDE0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Serif+Devanagari:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#stories">Skip to the stories</a>
+
+  <header class="masthead">
+    <div class="container masthead-inner">
+      <a class="brand" href="#top" aria-label="Unheard India, home">
+        <span class="brand-en">unheard india</span>
+        <span class="brand-hi" lang="hi">अनसुनी</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="#stories">stories</a>
+        <a href="#regions">regions</a>
+        <a href="#archive">the archive</a>
+        <a href="#send">send a voice</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1 id="hero-title">The India that doesn’t make the news.</h1>
+          <p class="hero-lede">Field notes from the towns and crafts that carry the country.</p>
+          <div class="hero-actions">
+            <a class="button" href="#stories">Read the stories</a>
+            <a class="text-link" href="#send">Send a voice</a>
+          </div>
+        </div>
+        <figure class="hero-figure">
+          <div class="folio-frame">
+            <img src="public/images/hero-loom.jpg" alt="Folded indigo handloom cloth, a carved teak woodblock and a brass bowl of vermilion pigment on unbleached khadi" width="1200" height="800" fetchpriority="high">
+          </div>
+          <figcaption>
+            <span class="fig-place">Bagru, Rajasthan</span>
+            <span class="fig-note">Woodblock printing courtyard, late afternoon</span>
+          </figcaption>
+        </figure>
+      </div>
+      <div class="container folio-num" aria-hidden="true"><span>01</span><span class="folio-rule"></span><span>06</span></div>
+    </section>
+
+    <div class="weave-band" aria-hidden="true">
+      <svg class="weave" viewBox="0 0 1200 32" preserveAspectRatio="none" role="presentation">
+        <defs>
+          <pattern id="buti" width="48" height="32" patternUnits="userSpaceOnUse">
+            <rect width="48" height="32" fill="var(--paper-deep)"></rect>
+            <rect y="0" width="48" height="2" fill="var(--indigo)"></rect>
+            <rect y="30" width="48" height="2" fill="var(--indigo)"></rect>
+            <path d="M24 7 L30 16 L24 25 L18 16 Z" fill="var(--sindoor)"></path>
+            <path d="M6 13 L10 16 L6 19 L2 16 Z" fill="var(--haldi)"></path>
+            <path d="M42 13 L46 16 L42 19 L38 16 Z" fill="var(--haldi)"></path>
+          </pattern>
+        </defs>
+        <rect width="1200" height="32" fill="url(#buti)"></rect>
+      </svg>
+    </div>
+
+    <section class="stories" id="stories" aria-labelledby="stories-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="stories-title">Field notes</h2>
+          <p>Six places, six ways of paying attention. Choose a region or open any page to read it in full.</p>
+        </div>
+
+        <div class="filters" role="group" aria-label="Filter stories by region">
+          <button type="button" class="filter is-active" data-region="all" aria-pressed="true">all stories</button>
+          <button type="button" class="filter" data-region="rajasthan" aria-pressed="false">rajasthan</button>
+          <button type="button" class="filter" data-region="assam" aria-pressed="false">assam</button>
+          <button type="button" class="filter" data-region="maharashtra" aria-pressed="false">maharashtra</button>
+          <button type="button" class="filter" data-region="gujarat" aria-pressed="false">gujarat</button>
+          <button type="button" class="filter" data-region="kerala" aria-pressed="false">kerala</button>
+          <button type="button" class="filter" data-region="ladakh" aria-pressed="false">ladakh</button>
+        </div>
+
+        <div class="story-list" id="story-list">
+          <article class="story story-featured" data-region="rajasthan" data-story="bagru">
+            <div class="story-image">
+              <img src="public/images/story-bagru.jpg" alt="Hand-carved wooden printing blocks beside folded indigo cotton" width="900" height="700" loading="lazy">
+            </div>
+            <div class="story-body">
+              <p class="story-place">Bagru, Rajasthan <span class="sep">/</span> Marwari, Hindi</p>
+              <h3><button type="button" class="story-open" data-story="bagru">The block remembers the hand</button></h3>
+              <p>Before cloth touches dye, the wood is rubbed with castor oil and left overnight. The grain of a block gives away the village it came from, the way a handwriting gives away a hand.</p>
+              <button type="button" class="read-link" data-story="bagru">Open the field note</button>
+            </div>
+          </article>
+
+          <article class="story" data-region="assam" data-story="assam">
+            <div class="story-image">
+              <img src="public/images/story-assam.jpg" alt="A handwritten ledger and brass tea cup beside a window overlooking a river" width="900" height="700" loading="lazy">
+            </div>
+            <div class="story-body">
+              <p class="story-place">Dhemaji, Assam <span class="sep">/</span> Assamese</p>
+              <h3><button type="button" class="story-open" data-story="assam">The ledger at the river bend</button></h3>
+              <p>Each crossing is a short line in pencil: two passengers, one sack of rice, a calf carried in the middle of the boat. Monsoon edits the entries until the water recedes.</p>
+              <button type="button" class="read-link" data-story="assam">Open the field note</button>
+            </div>
+          </article>
+
+          <article class="story" data-region="maharashtra" data-story="satara">
+            <div class="story-image">
+              <img src="public/images/story-maharashtra.jpg" alt="Red chillies and millet drying on a jute mat on a sunlit terrace" width="900" height="700" loading="lazy">
+            </div>
+            <div class="story-body">
+              <p class="story-place">Satara, Maharashtra <span class="sep">/</span> Marathi</p>
+              <h3><button type="button" class="story-open" data-story="satara">Chillies on the terrace</button></h3>
+              <p>By October the terrace becomes a second kitchen. Chillies are strung on jute, millet spread thin enough for the wind to pass through, and the old tin trunk comes out for winter grain.</p>
+              <button type="button" class="read-link" data-story="satara">Open the field note</button>
+            </div>
+          </article>
+
+          <article class="story story-textonly" data-region="gujarat" data-story="kutch">
+            <div class="story-body">
+              <p class="story-place">Kutch, Gujarat <span class="sep">/</span> Kutchi, Gujarati</p>
+              <h3><button type="button" class="story-open" data-story="kutch">The bell in the lane</button></h3>
+              <p>Bell metal refuses to be hurried. Poured into clay moulds wrapped in cloth, it is tested by tapping the rim with a fingernail; a good vessel hums long after the hand has left it.</p>
+              <button type="button" class="read-link" data-story="kutch">Open the field note</button>
+            </div>
+          </article>
+
+          <article class="story story-textonly" data-region="kerala" data-story="kannur">
+            <div class="story-body">
+              <p class="story-place">Kannur, Kerala <span class="sep">/</span> Malayalam, Tamil</p>
+              <h3><button type="button" class="story-open" data-story="kannur">Two scripts on one wall</button></h3>
+              <p>At the bus stand, a Tamil notice has been painted over a Malayalam one, and both show through in the rain. Nobody calls it a border. Trade crossed this road long before the languages did.</p>
+              <button type="button" class="read-link" data-story="kannur">Open the field note</button>
+            </div>
+          </article>
+
+          <article class="story story-textonly" data-region="ladakh" data-story="leh">
+            <div class="story-body">
+              <p class="story-place">Leh, Ladakh <span class="sep">/</span> Ladakhi</p>
+              <h3><button type="button" class="story-open" data-story="leh">Looms in the cold</button></h3>
+              <p>In November the weaving moves indoors, close to the stove, where the wool keeps its warmth and the fingers keep their grip. The pattern is counted aloud, never written down.</p>
+              <button type="button" class="read-link" data-story="leh">Open the field note</button>
+            </div>
+          </article>
+        </div>
+        <p class="empty-state" id="empty-state" hidden>No notes from that region yet. Every region here is still being gathered.</p>
+      </div>
+    </section>
+
+    <section class="languages" id="regions" aria-labelledby="regions-title">
+      <div class="container">
+        <h2 id="regions-title">Many letters, one shelf</h2>
+        <p class="languages-lede">A story should be readable in the script it was spoken in. These are the languages already on the page, and the ones waiting for their first note.</p>
+        <ul class="script-strip" aria-label="Languages represented in the archive">
+          <li lang="hi">हिन्दी<span>Hindi</span></li>
+          <li lang="mr">मराठी<span>Marathi</span></li>
+          <li lang="as">অসমীয়া<span>Assamese</span></li>
+          <li lang="ml">മലയാളം<span>Malayalam</span></li>
+          <li lang="ta">தமிழ்<span>Tamil</span></li>
+          <li lang="gu">ગુજરાતી<span>Gujarati</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="archive" id="archive" aria-labelledby="archive-title">
+      <div class="container archive-grid">
+        <div class="archive-lead">
+          <h2 id="archive-title">Who gets to be a footnote?</h2>
+          <p lang="hi" class="archive-hi">हर आवाज़ एक इतिहास है</p>
+          <p>Coverage usually arrives after something has happened to a place. This archive looks at the ordinary hours before that.</p>
+        </div>
+        <div class="principles">
+          <div class="principle">
+            <h3>Place before profile</h3>
+            <p>A craft is not a hashtag. We begin with the town, the material and the season, and let the work speak before anything else.</p>
+          </div>
+          <div class="principle">
+            <h3>Letters kept whole</h3>
+            <p>Scripts stay in their own form. A note can be read in Assamese or Malayalam without being smoothed into English first.</p>
+          </div>
+          <div class="principle">
+            <h3>Printed to be kept</h3>
+            <p>One column, a wide margin, a little room to pause. Pages made to be read slowly rather than scrolled past.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="send" id="send" aria-labelledby="send-title">
+      <div class="container send-grid">
+        <div>
+          <h2 id="send-title">Send a voice</h2>
+          <p>Every note begins with someone noticing something small. Write down what you saw, where, and in which language it was said.</p>
+        </div>
+        <form class="note-form" id="note-form" novalidate>
+          <label for="f-name">Your name</label>
+          <input id="f-name" name="name" type="text" autocomplete="name" required placeholder="As you would like it printed">
+
+          <label for="f-place">Town and state</label>
+          <input id="f-place" name="place" type="text" required placeholder="For example, Satara, Maharashtra">
+
+          <label for="f-language">Language of the voice</label>
+          <input id="f-language" name="language" type="text" required placeholder="Marathi, Kutchi, Assamese…">
+
+          <label for="f-story">What did you hear or notice?</label>
+          <textarea id="f-story" name="story" rows="5" required placeholder="Begin anywhere."></textarea>
+
+          <p class="form-error" id="form-error" role="alert" hidden>Please fill in your name, place, language and note before copying.</p>
+          <button type="submit" class="button button-dark">Prepare your note</button>
+
+          <div class="prepared" id="prepared" hidden>
+            <p>This preview does not send anything over the internet. Copy the note below and keep it, or pass it along to the archive.</p>
+            <textarea id="prepared-text" rows="7" readonly aria-label="Prepared note"></textarea>
+            <button type="button" class="text-link copy-btn" id="copy-btn">Copy note</button>
+            <span class="copy-status" id="copy-status" role="status" aria-live="polite"></span>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="brand-en footer-brand">unheard india</p>
+        <p lang="hi" class="footer-hi">अनसुनी: एक भीड़ नहीं, एक आवाज़</p>
+      </div>
+      <p class="colophon">An independent archive of everyday India. Set in Fraunces, IBM Plex Sans and Noto Serif Devanagari.</p>
+    </div>
+  </footer>
+
+  <dialog class="reader" id="reader" aria-labelledby="reader-title">
+    <div class="reader-inner">
+      <div class="reader-top">
+        <span class="reader-place" id="reader-place"></span>
+        <button type="button" class="reader-close" id="reader-close" aria-label="Close field note">Close</button>
+      </div>
+      <h2 id="reader-title"></h2>
+      <div class="reader-text" id="reader-text"></div>
+      <div class="reader-foot">
+        <span id="reader-language"></span>
+        <span>Field note</span>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

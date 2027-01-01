@@ -176,3 +176,93 @@ copyBtn.addEventListener("click", async () => {
     copyStatus.textContent = "Select the text above and copy it.";
   }
 });
+
+// Kolam maker: click dots on a 7 by 7 grid to trace a line
+(function kolamMaker() {
+  const svg = document.getElementById("kolam-svg");
+  const line = document.getElementById("kolam-line");
+  const status = document.getElementById("kolam-status");
+  if (!svg || !line) return;
+
+  const N = 7;
+  const START = 60;
+  const STEP = 80;
+  const SVG_NS = "http://www.w3.org/2000/svg";
+  const points = [];
+  const path = [];
+
+  for (let r = 0; r < N; r++) {
+    for (let c = 0; c < N; c++) {
+      const index = r * N + c;
+      const x = START + c * STEP;
+      const y = START + r * STEP;
+      points[index] = { x, y };
+      const dot = document.createElementNS(SVG_NS, "circle");
+      dot.setAttribute("cx", x);
+      dot.setAttribute("cy", y);
+      dot.setAttribute("r", 9);
+      dot.setAttribute("class", "kolam-dot");
+      dot.setAttribute("data-index", index);
+      dot.setAttribute("tabindex", "0");
+      dot.setAttribute("role", "button");
+      dot.setAttribute("aria-label", `Dot ${r + 1}, ${c + 1}`);
+      svg.insertBefore(dot, line);
+    }
+  }
+
+  function render() {
+    line.setAttribute("points", path.map((i) => `${points[i].x},${points[i].y}`).join(" "));
+    for (const dot of svg.querySelectorAll(".kolam-dot")) {
+      dot.classList.toggle("is-used", path.includes(Number(dot.dataset.index)));
+    }
+    status.textContent = path.length === 0
+      ? "Start anywhere."
+      : `${path.length} ${path.length === 1 ? "dot" : "dots"} joined.`;
+  }
+
+  function addDot(index) {
+    if (path[path.length - 1] === index) return;
+    path.push(index);
+    render();
+  }
+
+  svg.addEventListener("click", (event) => {
+    const dot = event.target.closest(".kolam-dot");
+    if (dot) addDot(Number(dot.dataset.index));
+  });
+  svg.addEventListener("keydown", (event) => {
+    const dot = event.target.closest && event.target.closest(".kolam-dot");
+    if (dot && (event.key === "Enter" || event.key === " ")) {
+      event.preventDefault();
+      addDot(Number(dot.dataset.index));
+    }
+  });
+
+  document.getElementById("kolam-undo").addEventListener("click", () => {
+    path.pop();
+    render();
+  });
+  document.getElementById("kolam-clear").addEventListener("click", () => {
+    path.length = 0;
+    render();
+  });
+  document.getElementById("kolam-save").addEventListener("click", () => {
+    if (path.length < 2) {
+      status.textContent = "Join at least two dots before saving.";
+      return;
+    }
+    const pts = path.map((i) => `${points[i].x},${points[i].y}`).join(" ");
+    const out = `<svg xmlns="${SVG_NS}" viewBox="0 0 600 600" width="600" height="600"><rect width="600" height="600" fill="#FFFBF2"/><polyline points="${pts}" fill="none" stroke="#3A2FD6" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+    const url = URL.createObjectURL(new Blob([out], { type: "image/svg+xml" }));
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "unheard-kolam.svg";
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    status.textContent = "Saved as unheard-kolam.svg.";
+  });
+
+  render();
+})();

@@ -1,5 +1,5 @@
 import { desc, eq } from 'drizzle-orm';
-import { getDb, schema, shouldUseDemoFixtures } from '@/db';
+import { getDb, isRelationMissingError, schema, shouldUseDemoFixtures } from '@/db';
 import {
   DEFAULT_HEATMAP_FORMULA,
   DEMO_CASES,
@@ -26,6 +26,21 @@ import type {
 import { computeStateIndicators } from './heatmap';
 import { searchCases, type SearchFilters, type SearchHit } from './search';
 import { getIndiaStatesMeta } from './states';
+
+let loggedMissingSchemaWarning = false;
+
+function handleUnmigratedRead<T>(error: unknown, scope: string, fallback: T): T {
+  if (isRelationMissingError(error)) {
+    if (!loggedMissingSchemaWarning) {
+      loggedMissingSchemaWarning = true;
+      console.warn(
+        `[dal] Database table missing (PostgreSQL 42P01) while reading ${scope}. Run "npm run db:migrate" against DATABASE_URL_DIRECT to initialize the schema.`,
+      );
+    }
+    return fallback;
+  }
+  throw error;
+}
 
 function buildBanner(mode: DataSourceBanner['mode'], asOf: string): DataSourceBanner {
   if (mode === 'postgres') {
@@ -71,13 +86,14 @@ export async function getDataSourceBanner(): Promise<DataSourceBanner> {
 export async function listPublishedCases(): Promise<PublicCaseRecord[]> {
   const db = getDb();
   if (db) {
-    const rows = await db
-      .select()
-      .from(schema.cases)
-      .where(eq(schema.cases.workflowState, 'published'))
-      .orderBy(desc(schema.cases.yearStarted), desc(schema.cases.lastUpdatedAt));
+    try {
+      const rows = await db
+        .select()
+        .from(schema.cases)
+        .where(eq(schema.cases.workflowState, 'published'))
+        .orderBy(desc(schema.cases.yearStarted), desc(schema.cases.lastUpdatedAt));
 
-    if (rows.length > 0) {
+      if (rows.length > 0) {
       const [allCats, allLocs, allCaseLocs, allPeople, allCasePeople, allSources, allDocs, allMedia, allBranches, allEvents, allHistory, allVersions, allRels] =
         await Promise.all([
           db.select().from(schema.caseCategories),
@@ -334,6 +350,9 @@ export async function listPublishedCases(): Promise<PublicCaseRecord[]> {
       });
     }
     return [];
+    } catch (error) {
+      return handleUnmigratedRead(error, 'cases', []);
+    }
   }
 
   return shouldUseDemoFixtures() ? DEMO_CASES : [];
@@ -349,17 +368,21 @@ export async function listCategories(): Promise<CategoryRecord[]> {
   const cases = await listPublishedCases();
   const db = getDb();
   if (db) {
-    const rows = await db.select().from(schema.categories).where(eq(schema.categories.isActive, true));
-    return rows
-      .sort((a, b) => a.sortOrder - b.sortOrder)
-      .map((r) => ({
-        slug: r.slug,
-        name: { en: r.nameEn, hi: r.nameHi },
-        description: { en: r.descriptionEn, hi: r.descriptionHi },
-        imagePath: r.imagePath,
-        accentToken: (r.accentToken as 'saffron' | 'green' | 'indigo') || 'saffron',
-        caseCount: cases.filter((c) => c.categorySlugs.includes(r.slug)).length,
-      }));
+    try {
+      const rows = await db.select().from(schema.categories).where(eq(schema.categories.isActive, true));
+      return rows
+        .sort((a, b) => a.sortOrder - b.sortOrder)
+        .map((r) => ({
+          slug: r.slug,
+          name: { en: r.nameEn, hi: r.nameHi },
+          description: { en: r.descriptionEn, hi: r.descriptionHi },
+          imagePath: r.imagePath,
+          accentToken: (r.accentToken as 'saffron' | 'green' | 'indigo') || 'saffron',
+          caseCount: cases.filter((c) => c.categorySlugs.includes(r.slug)).length,
+        }));
+    } catch (error) {
+      return handleUnmigratedRead(error, 'categories', []);
+    }
   }
   if (!shouldUseDemoFixtures()) return [];
   return DEMO_CATEGORIES.map((cat) => ({
@@ -371,21 +394,25 @@ export async function listCategories(): Promise<CategoryRecord[]> {
 export async function listPeople(): Promise<PersonRecord[]> {
   const db = getDb();
   if (db) {
-    const [rows, cpRows] = await Promise.all([
-      db.select().from(schema.people).where(eq(schema.people.isPublic, true)),
-      db.select().from(schema.casePeople),
-    ]);
-    return rows.map((p) => ({
-      id: p.id,
-      slug: p.slug,
-      fullName: p.fullName,
-      documentedRole: p.documentedRole,
-      biography: { en: p.biographyEn, hi: p.biographyHi },
-      biographySources: p.biographySources,
-      caseIds: cpRows.filter((cp) => cp.personId === p.id).map((cp) => cp.caseId),
-      relatedEventIds: [],
-      isDemoFixture: p.isDemoFixture,
-    }));
+    try {
+      const [rows, cpRows] = await Promise.all([
+        db.select().from(schema.people).where(eq(schema.people.isPublic, true)),
+        db.select().from(schema.casePeople),
+      ]);
+      return rows.map((p) => ({
+        id: p.id,
+        slug: p.slug,
+        fullName: p.fullName,
+        documentedRole: p.documentedRole,
+        biography: { en: p.biographyEn, hi: p.biographyHi },
+        biographySources: p.biographySources,
+        caseIds: cpRows.filter((cp) => cp.personId === p.id).map((cp) => cp.caseId),
+        relatedEventIds: [],
+        isDemoFixture: p.isDemoFixture,
+      }));
+    } catch (error) {
+      return handleUnmigratedRead(error, 'people', []);
+    }
   }
   return shouldUseDemoFixtures() ? DEMO_PEOPLE : [];
 }
@@ -398,20 +425,24 @@ export async function getPersonBySlug(slug: string): Promise<PersonRecord | null
 export async function listDocuments(): Promise<DocumentRecord[]> {
   const db = getDb();
   if (db) {
-    const rows = await db.select().from(schema.documents).where(eq(schema.documents.isPublic, true));
-    return rows.map((d) => ({
-      id: d.id,
-      title: d.title,
-      documentType: d.documentType,
-      issuingAuthority: d.issuingAuthority,
-      publishedDate: d.publishedDate,
-      externalUrl: d.externalUrl,
-      accessLimitation: d.accessLimitation,
-      attribution: d.attribution,
-      caseIds: d.caseIds,
-      stateSlugs: d.stateSlugs,
-      isDemoFixture: d.isDemoFixture,
-    }));
+    try {
+      const rows = await db.select().from(schema.documents).where(eq(schema.documents.isPublic, true));
+      return rows.map((d) => ({
+        id: d.id,
+        title: d.title,
+        documentType: d.documentType,
+        issuingAuthority: d.issuingAuthority,
+        publishedDate: d.publishedDate,
+        externalUrl: d.externalUrl,
+        accessLimitation: d.accessLimitation,
+        attribution: d.attribution,
+        caseIds: d.caseIds,
+        stateSlugs: d.stateSlugs,
+        isDemoFixture: d.isDemoFixture,
+      }));
+    } catch (error) {
+      return handleUnmigratedRead(error, 'documents', []);
+    }
   }
   return shouldUseDemoFixtures() ? DEMO_DOCUMENTS : [];
 }
@@ -419,15 +450,19 @@ export async function listDocuments(): Promise<DocumentRecord[]> {
 export async function listFaqs(): Promise<FaqEntry[]> {
   const db = getDb();
   if (db) {
-    const rows = await db.select().from(schema.faqItems);
-    return rows
-      .sort((a, b) => a.sortOrder - b.sortOrder)
-      .map((f) => ({
-        id: f.id,
-        topic: f.topic as FaqEntry['topic'],
-        question: { en: f.questionEn, hi: f.questionHi },
-        answer: { en: f.answerEn, hi: f.answerHi },
-      }));
+    try {
+      const rows = await db.select().from(schema.faqItems);
+      return rows
+        .sort((a, b) => a.sortOrder - b.sortOrder)
+        .map((f) => ({
+          id: f.id,
+          topic: f.topic as FaqEntry['topic'],
+          question: { en: f.questionEn, hi: f.questionHi },
+          answer: { en: f.answerEn, hi: f.answerHi },
+        }));
+    } catch (error) {
+      return handleUnmigratedRead(error, 'faq_items', []);
+    }
   }
   return shouldUseDemoFixtures() ? DEMO_FAQS : [];
 }
@@ -435,19 +470,23 @@ export async function listFaqs(): Promise<FaqEntry[]> {
 export async function getActiveHeatmapFormula(): Promise<HeatmapFormula> {
   const db = getDb();
   if (db) {
-    const rows = await db.select().from(schema.heatmapFormulas).where(eq(schema.heatmapFormulas.isActive, true)).limit(1);
-    const f = rows[0];
-    if (f) {
-      return {
-        version: f.version,
-        effectiveDate: f.effectiveDate,
-        weights: {
-          sensitivity: f.weightSensitivity,
-          pendingCases: f.weightPendingCases,
-          elapsedTime: f.weightElapsedTime,
-        },
-        notes: f.notes,
-      };
+    try {
+      const rows = await db.select().from(schema.heatmapFormulas).where(eq(schema.heatmapFormulas.isActive, true)).limit(1);
+      const f = rows[0];
+      if (f) {
+        return {
+          version: f.version,
+          effectiveDate: f.effectiveDate,
+          weights: {
+            sensitivity: f.weightSensitivity,
+            pendingCases: f.weightPendingCases,
+            elapsedTime: f.weightElapsedTime,
+          },
+          notes: f.notes,
+        };
+      }
+    } catch (error) {
+      return handleUnmigratedRead(error, 'heatmap_formulas', DEFAULT_HEATMAP_FORMULA);
     }
   }
   return DEFAULT_HEATMAP_FORMULA;

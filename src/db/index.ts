@@ -33,4 +33,19 @@ export function shouldUseDemoFixtures(): boolean {
   return process.env.NODE_ENV !== 'production';
 }
 
+export function isRelationMissingError(error: unknown): boolean {
+  if (!error || typeof error !== 'object') {
+    return false;
+  }
+  const directCode = (error as { code?: unknown }).code;
+  if (directCode === '42P01') {
+    return true;
+  }
+  const cause = (error as { cause?: unknown }).cause;
+  if (cause && typeof cause === 'object') {
+    return (cause as { code?: unknown }).code === '42P01';
+  }
+  return false;
+}
+
 export { schema };

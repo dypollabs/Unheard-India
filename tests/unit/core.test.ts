@@ -115,3 +115,15 @@ describe('Server-side PDF Export', () => {
     expect(bytes.length).toBeGreaterThan(4000);
   });
 });
+
+describe('Database schema error classification', () => {
+  it('detects direct and Drizzle-wrapped 42P01 relation-missing errors only', async () => {
+    const { isRelationMissingError } = await import('@/db');
+    expect(isRelationMissingError({ code: '42P01' })).toBe(true);
+    expect(isRelationMissingError({ message: 'Failed query', cause: { code: '42P01' } })).toBe(true);
+    expect(isRelationMissingError({ code: '42703' })).toBe(false);
+    expect(isRelationMissingError({ cause: { code: 'ECONNREFUSED' } })).toBe(false);
+    expect(isRelationMissingError(new Error('timeout'))).toBe(false);
+    expect(isRelationMissingError(null)).toBe(false);
+  });
+});

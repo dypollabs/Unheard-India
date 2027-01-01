@@ -3,6 +3,9 @@ import { listCategories, listPeople, listPublishedCases } from '@/server/dal';
 
 const BASE = (process.env.NEXT_PUBLIC_APP_URL ?? 'http://localhost:3000').replace(/\/+$/, '');
 
+// Generate at request time so builds succeed before DB migrations run and live records stay fresh.
+export const dynamic = 'force-dynamic';
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [cases, categories, people] = await Promise.all([
     listPublishedCases(),

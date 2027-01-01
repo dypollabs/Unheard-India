@@ -44,7 +44,7 @@ export default async function StateDetailPage({ params }: { params: Promise<{ st
             <Link
               key={c.slug}
               href={`/location/${c.slug}`}
-              className="px-3 py-1.5 text-xs bg-bg-elevated border border-rule-strong rounded-sm text-ink hover:border-saffron"
+              className="px-3 py-1.5 text-xs bg-bg-elevated border border-rule-strong rounded-full text-ink hover:border-saffron"
             >
               {c.name}
             </Link>
@@ -59,7 +59,7 @@ export default async function StateDetailPage({ params }: { params: Promise<{ st
           ))}
         </div>
       ) : (
-        <div className="bg-bg-elevated border border-rule rounded-sm p-8 space-y-2">
+        <div className="bg-bg-elevated border border-rule rounded-2xl p-8 space-y-2">
           <h2 className="font-display text-2xl text-ink">No records loaded for {st.name}</h2>
           <p className="text-sm text-ink-secondary">
             Zero loaded entries reflects archive coverage gaps rather than absence of public-interest events.

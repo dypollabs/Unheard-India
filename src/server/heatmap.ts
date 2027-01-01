@@ -88,18 +88,18 @@ export function computeStateIndicators(
   });
 }
 
-/** Light, accessible green-to-amber-to-red ramp used solely for documented indicators. */
+/** Crisp, accessible emerald-to-turmeric-to-coral ramp used solely for documented indicators. */
 export function indicatorFillColor(score: number | null, isDark = false): string {
   if (score === null) {
-    return isDark ? '#2B2621' : '#ECE6DA';
+    return isDark ? '#261F33' : '#F3E8DD';
   }
   const clamped = Math.max(0, Math.min(1, score));
   if (isDark) {
-    if (clamped < 0.35) return '#274437';
-    if (clamped < 0.65) return '#584824';
-    return '#60322D';
+    if (clamped < 0.35) return '#0F513D';
+    if (clamped < 0.65) return '#854D0E';
+    return '#9F1239';
   }
-  if (clamped < 0.35) return '#CBE0D3';
-  if (clamped < 0.65) return '#EDE0BD';
-  return '#E8C5BF';
+  if (clamped < 0.35) return '#6EE7B7';
+  if (clamped < 0.65) return '#FCD34D';
+  return '#FDA4AF';
 }

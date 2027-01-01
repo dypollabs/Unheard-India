@@ -12,7 +12,7 @@ export default function LegalPage() {
       <article className="max-w-3xl space-y-8">
         <div className="border-b border-rule pb-6 space-y-3">
           <h1 className="font-display text-4xl sm:text-5xl font-semibold text-ink">Legal &amp; Transparency Centre</h1>
-          <div role="note" className="p-4 border border-saffron-border bg-saffron-soft rounded-sm text-sm text-ink">
+          <div role="note" className="p-4 border border-saffron-border bg-saffron-soft rounded-2xl text-sm text-ink">
             <strong>Legal review pending:</strong> These operational disclosures reflect the implemented software architecture and require formal review by qualified Indian legal counsel before public launch. No legal entity number, registered address, or advocate sign-off is claimed here.
           </div>
         </div>

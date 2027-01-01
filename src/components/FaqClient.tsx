@@ -29,13 +29,13 @@ export function FaqClient({ items, locale }: { items: FaqEntry[]; locale: Locale
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Search questions (Case ID, heatmap, PDF, Hindi, privacy)"
-          className="flex-1 h-11 px-3 text-base sm:text-sm bg-bg-elevated border border-rule-strong rounded-sm text-ink"
+          className="flex-1 h-11 px-3 text-base sm:text-sm bg-bg-elevated border border-rule-strong rounded-full text-ink"
         />
         <select
           aria-label="Filter FAQ topic"
           value={topic}
           onChange={(e) => setTopic(e.target.value)}
-          className="h-11 px-3 text-sm bg-bg-elevated border border-rule-strong rounded-sm text-ink capitalize"
+          className="h-11 px-3 text-sm bg-bg-elevated border border-rule-strong rounded-full text-ink capitalize"
         >
           <option value="all">All topics</option>
           {topics.map((tp) => (
@@ -45,13 +45,13 @@ export function FaqClient({ items, locale }: { items: FaqEntry[]; locale: Locale
       </div>
 
       {filtered.length === 0 ? (
-        <p className="text-sm text-ink-muted bg-bg-elevated border border-rule rounded-sm p-6">
+        <p className="text-sm text-ink-muted bg-bg-elevated border border-rule rounded-2xl p-6">
           No FAQ entries match that filter.
         </p>
       ) : (
         <div className="space-y-3">
           {filtered.map((item) => (
-            <details key={item.id} className="bg-bg-elevated border border-rule rounded-sm p-5">
+            <details key={item.id} className="bg-bg-elevated border border-rule rounded-2xl p-5">
               <summary className="font-display text-xl font-medium text-ink cursor-pointer">
                 {t(item.question, locale)}
               </summary>

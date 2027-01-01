@@ -21,7 +21,7 @@ export default async function DocumentsPage() {
       </div>
 
       {docs.length > 0 ? (
-        <div className="bg-bg-elevated border border-rule rounded-sm overflow-x-auto">
+        <div className="bg-bg-elevated border border-rule rounded-2xl overflow-x-auto">
           <table className="w-full text-sm text-left">
             <caption className="sr-only">Document metadata index with external publisher links</caption>
             <thead className="bg-bg-subtle text-xs text-ink-secondary">
@@ -70,7 +70,7 @@ export default async function DocumentsPage() {
           </table>
         </div>
       ) : (
-        <p className="text-sm text-ink-muted bg-bg-elevated border border-rule rounded-sm p-8">
+        <p className="text-sm text-ink-muted bg-bg-elevated border border-rule rounded-2xl p-8">
           No external document metadata entries loaded yet.
         </p>
       )}

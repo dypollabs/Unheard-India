@@ -116,7 +116,7 @@ export function IndiaHeatmap({ geo, cases, formula }: IndiaHeatmapProps) {
                 role="tab"
                 aria-selected={active}
                 onClick={() => setLayer(key)}
-                className={`px-3.5 h-11 text-sm rounded-sm border transition-colors ${
+                className={`px-3.5 h-11 text-sm rounded-full border transition-colors ${
                   active
                     ? 'bg-ink text-bg border-ink font-medium'
                     : 'bg-bg-elevated text-ink-secondary border-rule-strong hover:bg-bg-subtle hover:text-ink'
@@ -131,7 +131,7 @@ export function IndiaHeatmap({ geo, cases, formula }: IndiaHeatmapProps) {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        <div className="lg:col-span-7 bg-bg-elevated border border-rule rounded-sm p-4 sm:p-6 space-y-5">
+        <div className="lg:col-span-7 bg-bg-elevated border border-rule rounded-2xl p-4 sm:p-6 space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-ink-muted">
             <span>
               Formula <strong className="font-mono text-ink">{formula.version}</strong> (effective {formula.effectiveDate})
@@ -159,8 +159,8 @@ export function IndiaHeatmap({ geo, cases, formula }: IndiaHeatmapProps) {
                     key={feat.properties.slug}
                     d={d}
                     fill={fill}
-                    stroke={isSelected ? 'var(--saffron)' : isDark ? '#544B41' : '#8A7D68'}
-                    strokeWidth={isSelected ? 1.8 : 0.7}
+                    stroke={isSelected ? 'var(--saffron-vivid)' : isDark ? '#54446B' : '#9B7A67'}
+                    strokeWidth={isSelected ? 2.2 : 0.8}
                     tabIndex={0}
                     role="button"
                     aria-label={`${feat.properties.name}: ${ind?.caseCount ?? 0} loaded records, ${
@@ -220,21 +220,21 @@ export function IndiaHeatmap({ geo, cases, formula }: IndiaHeatmapProps) {
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-4 text-xs text-ink-muted pt-1">
-            <span className="inline-flex items-center gap-1.5">
-              <span className="w-3.5 h-3.5 inline-block border border-rule-strong" style={{ background: indicatorFillColor(0.2, isDark) }} />
+          <div className="flex flex-wrap items-center gap-4 text-xs text-ink-secondary pt-1">
+            <span className="inline-flex items-center gap-2">
+              <span className="w-3.5 h-3.5 rounded-full inline-block border border-rule-strong" style={{ background: indicatorFillColor(0.2, isDark) }} />
               Lower indicator
             </span>
-            <span className="inline-flex items-center gap-1.5">
-              <span className="w-3.5 h-3.5 inline-block border border-rule-strong" style={{ background: indicatorFillColor(0.5, isDark) }} />
+            <span className="inline-flex items-center gap-2">
+              <span className="w-3.5 h-3.5 rounded-full inline-block border border-rule-strong" style={{ background: indicatorFillColor(0.5, isDark) }} />
               Moderate indicator
             </span>
-            <span className="inline-flex items-center gap-1.5">
-              <span className="w-3.5 h-3.5 inline-block border border-rule-strong" style={{ background: indicatorFillColor(0.85, isDark) }} />
+            <span className="inline-flex items-center gap-2">
+              <span className="w-3.5 h-3.5 rounded-full inline-block border border-rule-strong" style={{ background: indicatorFillColor(0.85, isDark) }} />
               Higher indicator
             </span>
-            <span className="inline-flex items-center gap-1.5">
-              <span className="w-3.5 h-3.5 inline-block border border-rule-strong" style={{ background: indicatorFillColor(null, isDark) }} />
+            <span className="inline-flex items-center gap-2">
+              <span className="w-3.5 h-3.5 rounded-full inline-block border border-rule-strong" style={{ background: indicatorFillColor(null, isDark) }} />
               No records loaded (not zero)
             </span>
           </div>
@@ -244,7 +244,7 @@ export function IndiaHeatmap({ geo, cases, formula }: IndiaHeatmapProps) {
         </div>
 
         {/* Accessible searchable state & UT list/table equivalent */}
-        <div className="lg:col-span-5 bg-bg-elevated border border-rule rounded-sm p-4 sm:p-5 space-y-4">
+        <div className="lg:col-span-5 bg-bg-elevated border border-rule rounded-2xl p-4 sm:p-5 space-y-4">
           <div className="space-y-2">
             <label htmlFor="state-filter-input" className="text-sm font-medium text-ink block">
               Search States and Union Territories
@@ -255,7 +255,7 @@ export function IndiaHeatmap({ geo, cases, formula }: IndiaHeatmapProps) {
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               placeholder="Filter by state name or code (e.g. Rajasthan, KL)"
-              className="w-full h-11 px-3 text-base sm:text-sm bg-bg border border-rule-strong rounded-sm text-ink placeholder:text-ink-muted"
+              className="w-full h-11 px-3 text-base sm:text-sm bg-bg border border-rule-strong rounded-full text-ink placeholder:text-ink-muted"
             />
           </div>
 
@@ -304,7 +304,7 @@ export function IndiaHeatmap({ geo, cases, formula }: IndiaHeatmapProps) {
         ref={dialogRef}
         onClose={() => setSelected(null)}
         aria-labelledby="state-dialog-title"
-        className="w-[calc(100%-2rem)] max-w-md bg-bg-elevated text-ink border border-rule-strong rounded-sm p-6 m-auto shadow-[var(--shadow-card)]"
+        className="w-[calc(100%-2rem)] max-w-md bg-bg-elevated text-ink border border-rule-strong rounded-2xl p-6 m-auto shadow-[var(--shadow-card)]"
       >
         {selected ? (
           <div className="space-y-4">
@@ -319,7 +319,7 @@ export function IndiaHeatmap({ geo, cases, formula }: IndiaHeatmapProps) {
                 type="button"
                 onClick={() => setSelected(null)}
                 aria-label="Close state summary"
-                className="w-11 h-11 inline-flex items-center justify-center rounded-sm border border-rule-strong text-ink hover:bg-bg-subtle"
+                className="w-11 h-11 inline-flex items-center justify-center rounded-full border border-rule-strong text-ink hover:bg-bg-subtle"
               >
                 <X className="w-4 h-4" aria-hidden="true" />
               </button>
@@ -354,13 +354,13 @@ export function IndiaHeatmap({ geo, cases, formula }: IndiaHeatmapProps) {
               <button
                 type="button"
                 onClick={() => setSelected(null)}
-                className="px-4 h-11 text-sm border border-rule-strong rounded-sm text-ink hover:bg-bg-subtle"
+                className="px-4 h-11 text-sm border border-rule-strong rounded-full text-ink hover:bg-bg-subtle"
               >
                 Close
               </button>
               <Link
                 href={`/state/${selected.slug}`}
-                className="px-4 h-11 inline-flex items-center text-sm font-medium bg-ink text-bg rounded-sm hover:bg-saffron transition-colors"
+                className="px-4 h-11 inline-flex items-center text-sm font-medium bg-ink text-bg rounded-full hover:bg-saffron transition-colors"
               >
                 Explore state archive
               </Link>

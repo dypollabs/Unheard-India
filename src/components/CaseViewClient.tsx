@@ -90,7 +90,7 @@ export function CaseViewClient({ record, qrSvg, locale, dict }: CaseViewClientPr
           <button
             type="button"
             onClick={() => setImmersive(false)}
-            className="inline-flex items-center gap-2 px-4 h-11 rounded-sm border border-rule-strong bg-bg text-sm font-medium text-ink hover:bg-bg-subtle shrink-0"
+            className="inline-flex items-center gap-2 px-4 h-11 rounded-full border border-rule-strong bg-bg text-sm font-medium text-ink hover:bg-bg-subtle shrink-0"
           >
             <Minimize2 className="w-4 h-4" aria-hidden="true" />
             <span>{dict.casePage.exitImmersive}</span>
@@ -203,12 +203,12 @@ export function CaseViewClient({ record, qrSvg, locale, dict }: CaseViewClientPr
               </div>
 
               {/* Sticky detail inspector */}
-              <div className="lg:col-span-5 lg:sticky lg:top-24 bg-bg-elevated border border-rule rounded-sm p-6 space-y-4">
+              <div className="lg:col-span-5 lg:sticky lg:top-24 bg-bg-elevated border border-rule rounded-2xl p-6 space-y-4">
                 {selectedEvent ? (
                   <>
                     <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                       <span className="font-mono text-saffron">{selectedEvent.displayDate}</span>
-                      <span className={`px-2 py-0.5 border rounded-sm font-medium ${claimColorClasses(selectedEvent.claimType)}`}>
+                      <span className={`px-2 py-0.5 border rounded-full font-medium ${claimColorClasses(selectedEvent.claimType)}`}>
                         {t(CLAIM_LABELS[selectedEvent.claimType], locale)}
                       </span>
                     </div>
@@ -227,7 +227,7 @@ export function CaseViewClient({ record, qrSvg, locale, dict }: CaseViewClientPr
                       <button
                         type="button"
                         onClick={() => copyPermanentLink(selectedEvent.id)}
-                        className="inline-flex items-center gap-1.5 px-3 h-10 text-xs border border-rule-strong rounded-sm text-ink hover:bg-bg-subtle"
+                        className="inline-flex items-center gap-1.5 px-3 h-10 text-xs border border-rule-strong rounded-full text-ink hover:bg-bg-subtle"
                       >
                         {copiedId === selectedEvent.id ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
                         <span>{copiedId === selectedEvent.id ? dict.casePage.copied : 'Copy event link'}</span>
@@ -248,7 +248,7 @@ export function CaseViewClient({ record, qrSvg, locale, dict }: CaseViewClientPr
       {immersive ? renderImmersiveMode() : null}
 
       {record.isDemoFixture ? (
-        <div role="note" className="p-4 border border-saffron-border bg-saffron-soft rounded-sm text-sm text-ink">
+        <div role="note" className="p-4 border border-saffron-border bg-saffron-soft rounded-2xl text-sm text-ink">
           <strong className="font-mono text-saffron mr-2">DEMO RECORD</strong>
           {dict.casePage.demoNotice}
         </div>
@@ -258,13 +258,13 @@ export function CaseViewClient({ record, qrSvg, locale, dict }: CaseViewClientPr
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start border-b border-rule pb-10">
         <div className="lg:col-span-8 space-y-5">
           <div className="flex flex-wrap items-center gap-2.5 text-xs">
-            <span className="font-mono font-medium px-2.5 py-1 bg-bg-subtle border border-rule-strong rounded-sm text-ink tabular-nums">
+            <span className="font-mono font-medium px-2.5 py-1 bg-bg-subtle border border-rule-strong rounded-full text-ink tabular-nums">
               {formatCaseIdDisplay(record.caseId)}
             </span>
-            <span className={`px-2.5 py-1 border rounded-sm font-medium ${statusColorClasses(record.status)}`}>
+            <span className={`px-2.5 py-1 border rounded-full font-medium ${statusColorClasses(record.status)}`}>
               {t(STATUS_LABELS[record.status], locale)}
             </span>
-            <span className="px-2.5 py-1 border border-rule bg-bg-elevated rounded-sm text-ink-secondary">
+            <span className="px-2.5 py-1 border border-rule bg-bg-elevated rounded-full text-ink-secondary">
               {t(SENSITIVITY_LABELS[record.sensitivity], locale)}
             </span>
             <span className="text-ink-muted font-mono">
@@ -284,7 +284,7 @@ export function CaseViewClient({ record, qrSvg, locale, dict }: CaseViewClientPr
             <button
               type="button"
               onClick={() => setImmersive(true)}
-              className="inline-flex items-center gap-2 px-5 h-12 rounded-sm bg-ink text-bg text-sm font-medium hover:bg-saffron transition-colors"
+              className="inline-flex items-center gap-2 px-5 h-12 rounded-full bg-ink text-bg text-sm font-medium hover:bg-saffron transition-colors"
             >
               <GitBranch className="w-4 h-4" aria-hidden="true" />
               <span>{dict.casePage.immersiveMode}</span>
@@ -292,7 +292,7 @@ export function CaseViewClient({ record, qrSvg, locale, dict }: CaseViewClientPr
 
             <a
               href={`/api/cases/${record.caseId}/pdf`}
-              className="inline-flex items-center gap-2 px-4 h-12 rounded-sm border border-rule-strong bg-bg-elevated text-sm font-medium text-ink hover:bg-bg-subtle"
+              className="inline-flex items-center gap-2 px-4 h-12 rounded-full border border-rule-strong bg-bg-elevated text-sm font-medium text-ink hover:bg-bg-subtle"
             >
               <Download className="w-4 h-4" aria-hidden="true" />
               <span>{dict.casePage.downloadPdf}</span>
@@ -300,7 +300,7 @@ export function CaseViewClient({ record, qrSvg, locale, dict }: CaseViewClientPr
 
             <a
               href={`/api/cases/${record.caseId}/export`}
-              className="inline-flex items-center gap-2 px-4 h-12 rounded-sm border border-rule-strong bg-bg-elevated text-sm font-medium text-ink hover:bg-bg-subtle"
+              className="inline-flex items-center gap-2 px-4 h-12 rounded-full border border-rule-strong bg-bg-elevated text-sm font-medium text-ink hover:bg-bg-subtle"
             >
               <LayoutGrid className="w-4 h-4" aria-hidden="true" />
               <span>{dict.casePage.exportJson}</span>
@@ -309,7 +309,7 @@ export function CaseViewClient({ record, qrSvg, locale, dict }: CaseViewClientPr
             <button
               type="button"
               onClick={() => copyPermanentLink()}
-              className="inline-flex items-center gap-2 px-4 h-12 rounded-sm border border-rule-strong bg-bg-elevated text-sm font-medium text-ink hover:bg-bg-subtle"
+              className="inline-flex items-center gap-2 px-4 h-12 rounded-full border border-rule-strong bg-bg-elevated text-sm font-medium text-ink hover:bg-bg-subtle"
             >
               {copiedId === 'case' ? <Check className="w-4 h-4 text-india-green" /> : <Share2 className="w-4 h-4" />}
               <span>{copiedId === 'case' ? dict.casePage.copied : dict.casePage.copyLink}</span>
@@ -318,10 +318,10 @@ export function CaseViewClient({ record, qrSvg, locale, dict }: CaseViewClientPr
         </div>
 
         {/* Immutable QR identity block (no separate ID card per Section 9.6) */}
-        <aside className="lg:col-span-4 bg-bg-elevated border border-rule rounded-sm p-5 space-y-4">
+        <aside className="lg:col-span-4 bg-bg-elevated border border-rule rounded-2xl p-5 space-y-4">
           <div className="flex items-start gap-4">
             <div
-              className="w-28 h-28 shrink-0 border border-rule bg-bg-elevated p-1 rounded-sm [&>svg]:w-full [&>svg]:h-full"
+              className="w-28 h-28 shrink-0 border border-rule bg-bg-elevated p-1 rounded-full [&>svg]:w-full [&>svg]:h-full"
               aria-label={`Immutable QR code for permanent Case ID ${formatCaseIdDisplay(record.caseId)}`}
               dangerouslySetInnerHTML={{ __html: qrSvg }}
             />
@@ -345,7 +345,7 @@ export function CaseViewClient({ record, qrSvg, locale, dict }: CaseViewClientPr
       {/* Editorial Cover Plate + Key Facts */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         <figure className="lg:col-span-5 space-y-2">
-          <div className="w-full aspect-[4/3] border border-rule rounded-sm overflow-hidden bg-bg-subtle">
+          <div className="w-full aspect-[4/3] border border-rule rounded-2xl overflow-hidden bg-bg-subtle">
             <img
               src={record.coverImage.src}
               alt={record.coverImage.alt}
@@ -374,7 +374,7 @@ export function CaseViewClient({ record, qrSvg, locale, dict }: CaseViewClientPr
                       </a>
                     ) : null}
                   </div>
-                  <span className={`inline-block text-[11px] px-2 py-0.5 border rounded-sm ${claimColorClasses(fact.claimType)}`}>
+                  <span className={`inline-block text-[11px] px-2 py-0.5 border rounded-full ${claimColorClasses(fact.claimType)}`}>
                     {t(CLAIM_LABELS[fact.claimType], locale)}
                   </span>
                 </div>
@@ -387,9 +387,9 @@ export function CaseViewClient({ record, qrSvg, locale, dict }: CaseViewClientPr
               <h3 className="font-sans text-sm font-semibold text-ink">Proceeding-level statuses</h3>
               <ul className="space-y-1.5 text-sm">
                 {record.proceedingStatuses.map((ps, idx) => (
-                  <li key={idx} className="flex flex-wrap items-center justify-between gap-2 bg-bg-subtle px-3 py-2 rounded-sm">
+                  <li key={idx} className="flex flex-wrap items-center justify-between gap-2 bg-bg-subtle px-3 py-2 rounded-2xl">
                     <span className="text-ink-secondary">{ps.label}</span>
-                    <span className={`text-xs px-2 py-0.5 border rounded-sm ${statusColorClasses(ps.status)}`}>
+                    <span className={`text-xs px-2 py-0.5 border rounded-full ${statusColorClasses(ps.status)}`}>
                       {t(STATUS_LABELS[ps.status], locale)}
                     </span>
                   </li>
@@ -417,16 +417,16 @@ export function CaseViewClient({ record, qrSvg, locale, dict }: CaseViewClientPr
           {record.timeline.map((ev) => {
             const branch = branchMap.get(ev.branchKey);
             return (
-              <li key={ev.id} id={ev.id} className="bg-bg-elevated border border-rule rounded-sm p-5 space-y-2.5">
+              <li key={ev.id} id={ev.id} className="bg-bg-elevated border border-rule rounded-2xl p-5 space-y-2.5">
                 <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="font-mono font-medium text-saffron tabular-nums">{ev.displayDate}</span>
                     {branch ? (
-                      <span className="px-2 py-0.5 bg-bg-subtle border border-rule rounded-sm text-ink-secondary">
+                      <span className="px-2 py-0.5 bg-bg-subtle border border-rule rounded-full text-ink-secondary">
                         {t(branch.label, locale)}
                       </span>
                     ) : null}
-                    <span className={`px-2 py-0.5 border rounded-sm font-medium ${claimColorClasses(ev.claimType)}`}>
+                    <span className={`px-2 py-0.5 border rounded-full font-medium ${claimColorClasses(ev.claimType)}`}>
                       {t(CLAIM_LABELS[ev.claimType], locale)}
                     </span>
                   </div>
@@ -462,7 +462,7 @@ export function CaseViewClient({ record, qrSvg, locale, dict }: CaseViewClientPr
                 key={tab}
                 type="button"
                 onClick={() => setRelationFilter(tab)}
-                className={`px-3 h-10 text-xs rounded-sm border capitalize ${
+                className={`px-3 h-10 text-xs rounded-full border capitalize ${
                   relationFilter === tab
                     ? 'bg-ink text-bg border-ink'
                     : 'bg-bg-elevated text-ink-secondary border-rule-strong hover:bg-bg-subtle'
@@ -476,7 +476,7 @@ export function CaseViewClient({ record, qrSvg, locale, dict }: CaseViewClientPr
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
           {(relationFilter === 'all' || relationFilter === 'locations') && (
-            <div className="bg-bg-elevated border border-rule rounded-sm p-4 space-y-2">
+            <div className="bg-bg-elevated border border-rule rounded-2xl p-4 space-y-2">
               <h3 className="font-sans text-sm font-semibold text-ink">{dict.casePage.locationsRoute}</h3>
               <ol className="space-y-1.5 text-sm text-ink-secondary list-decimal list-inside">
                 {record.locations.map((loc) => (
@@ -492,7 +492,7 @@ export function CaseViewClient({ record, qrSvg, locale, dict }: CaseViewClientPr
           )}
 
           {(relationFilter === 'all' || relationFilter === 'people') && (
-            <div className="bg-bg-elevated border border-rule rounded-sm p-4 space-y-2">
+            <div className="bg-bg-elevated border border-rule rounded-2xl p-4 space-y-2">
               <h3 className="font-sans text-sm font-semibold text-ink">{dict.casePage.peopleAndRoles}</h3>
               {record.people.length > 0 ? (
                 <ul className="space-y-2 text-sm">
@@ -512,7 +512,7 @@ export function CaseViewClient({ record, qrSvg, locale, dict }: CaseViewClientPr
           )}
 
           {(relationFilter === 'all' || relationFilter === 'organisations') && (
-            <div className="bg-bg-elevated border border-rule rounded-sm p-4 space-y-2">
+            <div className="bg-bg-elevated border border-rule rounded-2xl p-4 space-y-2">
               <h3 className="font-sans text-sm font-semibold text-ink">Documented Institutions</h3>
               {record.organisations.length > 0 ? (
                 <ul className="space-y-1.5 text-sm text-ink-secondary">
@@ -527,7 +527,7 @@ export function CaseViewClient({ record, qrSvg, locale, dict }: CaseViewClientPr
           )}
 
           {(relationFilter === 'all' || relationFilter === 'related') && (
-            <div className="bg-bg-elevated border border-rule rounded-sm p-4 space-y-2">
+            <div className="bg-bg-elevated border border-rule rounded-2xl p-4 space-y-2">
               <h3 className="font-sans text-sm font-semibold text-ink">{dict.casePage.relatedCases}</h3>
               {record.relatedCases.length > 0 ? (
                 <ul className="space-y-2 text-sm">
@@ -554,10 +554,10 @@ export function CaseViewClient({ record, qrSvg, locale, dict }: CaseViewClientPr
           <h2 className="font-display text-2xl font-semibold text-ink">{dict.casePage.sources}</h2>
           <ol className="space-y-3 text-sm">
             {record.sources.map((src) => (
-              <li key={src.id} id={`source-${src.citationNumber}`} className="bg-bg-elevated border border-rule rounded-sm p-4 space-y-1">
+              <li key={src.id} id={`source-${src.citationNumber}`} className="bg-bg-elevated border border-rule rounded-2xl p-4 space-y-1">
                 <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                   <span className="font-mono font-semibold text-saffron">[{src.citationNumber}]</span>
-                  <span className="px-2 py-0.5 border border-rule-strong rounded-sm text-ink-secondary">
+                  <span className="px-2 py-0.5 border border-rule-strong rounded-full text-ink-secondary">
                     {t(CREDIBILITY_LABELS[src.credibility], locale)}
                   </span>
                 </div>
@@ -586,7 +586,7 @@ export function CaseViewClient({ record, qrSvg, locale, dict }: CaseViewClientPr
             {record.documents.length > 0 ? (
               <ul className="space-y-3 text-sm">
                 {record.documents.map((doc) => (
-                  <li key={doc.id} className="bg-bg-elevated border border-rule rounded-sm p-4 space-y-1">
+                  <li key={doc.id} className="bg-bg-elevated border border-rule rounded-2xl p-4 space-y-1">
                     <div className="font-medium text-ink">{doc.title}</div>
                     <div className="text-xs text-ink-secondary">
                       {doc.documentType} · {doc.issuingAuthority}

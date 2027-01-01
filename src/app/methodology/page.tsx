@@ -40,7 +40,7 @@ export default async function MethodologyPage() {
           </p>
         </section>
 
-        <section className="space-y-3 bg-bg-elevated border border-rule rounded-sm p-6">
+        <section className="space-y-3 bg-bg-elevated border border-rule rounded-2xl p-6">
           <h2 className="font-display text-2xl font-semibold text-ink">
             India Map Heatmap Formula (<span className="font-mono text-lg">{formula.version}</span>)
           </h2>

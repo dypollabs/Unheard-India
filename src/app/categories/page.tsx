@@ -27,7 +27,7 @@ export default async function CategoriesPage() {
           <Link
             key={cat.slug}
             href={`/category/${cat.slug}`}
-            className="bg-bg-elevated border border-rule rounded-sm overflow-hidden flex flex-col hover:border-saffron transition-colors"
+            className="bg-bg-elevated border border-rule rounded-2xl overflow-hidden flex flex-col hover:border-saffron transition-colors"
           >
             <div className="aspect-[4/3] w-full bg-bg-subtle overflow-hidden">
               <Image

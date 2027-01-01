@@ -23,9 +23,9 @@ export default async function AdminMcpPage() {
         </p>
       </div>
 
-      <section className="bg-bg-elevated border border-rule rounded-sm p-6 space-y-3">
+      <section className="bg-bg-elevated border border-rule rounded-2xl p-6 space-y-3">
         <h2 className="font-display text-2xl font-semibold text-ink">Canonical Endpoint</h2>
-        <div className="p-3 bg-bg-subtle border border-rule-strong rounded-sm font-mono text-sm text-ink break-all">
+        <div className="p-3 bg-bg-subtle border border-rule-strong rounded-2xl font-mono text-sm text-ink break-all">
           {endpoint}
         </div>
         <div className="text-xs text-ink-muted space-y-1">
@@ -35,7 +35,7 @@ export default async function AdminMcpPage() {
         </div>
       </section>
 
-      <section className="bg-bg-elevated border border-rule rounded-sm p-6 space-y-4">
+      <section className="bg-bg-elevated border border-rule rounded-2xl p-6 space-y-4">
         <h2 className="font-display text-2xl font-semibold text-ink">Registered Tool Catalogue &amp; Risk Tiers</h2>
         <div className="overflow-x-auto">
           <table className="w-full text-sm text-left">
@@ -64,7 +64,7 @@ export default async function AdminMcpPage() {
         </div>
       </section>
 
-      <section className="bg-bg-elevated border border-rule rounded-sm p-6 space-y-3">
+      <section className="bg-bg-elevated border border-rule rounded-2xl p-6 space-y-3">
         <h2 className="font-display text-2xl font-semibold text-ink">Client Compatibility Matrix</h2>
         <div className="overflow-x-auto">
           <table className="w-full text-xs text-left">
@@ -90,7 +90,7 @@ export default async function AdminMcpPage() {
         </div>
       </section>
 
-      <section className="bg-status-unresolved-soft border border-status-unresolved/30 rounded-sm p-5 space-y-2">
+      <section className="bg-status-unresolved-soft border border-status-unresolved/30 rounded-2xl p-5 space-y-2">
         <h2 className="font-sans text-sm font-semibold text-status-unresolved">Prohibited MCP Capabilities (Tier 4 Blocked)</h2>
         <ul className="list-disc list-inside text-xs text-ink-secondary space-y-1">
           {PROHIBITED_CAPABILITIES.map((cap) => (

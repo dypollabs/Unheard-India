@@ -28,9 +28,9 @@ export default async function StatusPage() {
         {ORDERED_STATUSES.map((st) => {
           const matching = cases.filter((c) => c.status === st);
           return (
-            <section key={st} className="bg-bg-elevated border border-rule rounded-sm p-6 space-y-4">
+            <section key={st} className="bg-bg-elevated border border-rule rounded-2xl p-6 space-y-4">
               <div className="flex items-center justify-between gap-2">
-                <span className={`px-2.5 py-1 text-xs border rounded-sm font-medium ${statusColorClasses(st)}`}>
+                <span className={`px-2.5 py-1 text-xs border rounded-full font-medium ${statusColorClasses(st)}`}>
                   {t(STATUS_LABELS[st], locale)}
                 </span>
                 <span className="font-mono text-2xl font-semibold text-ink tabular-nums">{matching.length}</span>

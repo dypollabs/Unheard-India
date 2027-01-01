@@ -52,7 +52,7 @@ export default async function SearchPage({
         </p>
       </div>
 
-      <form action="/search" method="get" className="bg-bg-elevated border border-rule rounded-sm p-5 space-y-4">
+      <form action="/search" method="get" className="bg-bg-elevated border border-rule rounded-2xl p-5 space-y-4">
         <div className="flex flex-col sm:flex-row gap-3">
           <div className="flex-1">
             <label htmlFor="search-main-q" className="sr-only">
@@ -64,12 +64,12 @@ export default async function SearchPage({
               type="search"
               defaultValue={sp.q ?? ''}
               placeholder="e.g. UI10DM01, water, Jaipur, wetland, 2021, जल"
-              className="w-full h-12 px-4 text-base bg-bg border border-rule-strong rounded-sm text-ink"
+              className="w-full h-12 px-4 text-base bg-bg border border-rule-strong rounded-full text-ink"
             />
           </div>
           <button
             type="submit"
-            className="h-12 px-6 bg-ink text-bg text-sm font-medium rounded-sm hover:bg-saffron transition-colors whitespace-nowrap"
+            className="h-12 px-6 bg-ink text-bg text-sm font-medium rounded-full hover:bg-saffron transition-colors whitespace-nowrap"
           >
             Search archive
           </button>
@@ -80,25 +80,25 @@ export default async function SearchPage({
             Advanced filters (category, state, status, year range, issuer)
           </summary>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-4">
-            <select name="category" defaultValue={sp.category ?? ''} aria-label="Filter category" className="h-11 px-3 text-sm bg-bg border border-rule-strong rounded-sm">
+            <select name="category" defaultValue={sp.category ?? ''} aria-label="Filter category" className="h-11 px-3 text-sm bg-bg border border-rule-strong rounded-full">
               <option value="">All categories</option>
               {categories.map((cat) => (
                 <option key={cat.slug} value={cat.slug}>{t(cat.name, locale)}</option>
               ))}
             </select>
-            <select name="state" defaultValue={sp.state ?? ''} aria-label="Filter state" className="h-11 px-3 text-sm bg-bg border border-rule-strong rounded-sm">
+            <select name="state" defaultValue={sp.state ?? ''} aria-label="Filter state" className="h-11 px-3 text-sm bg-bg border border-rule-strong rounded-full">
               <option value="">All States / UTs</option>
               {states.map((st) => (
                 <option key={st.slug} value={st.slug}>{st.name}</option>
               ))}
             </select>
-            <select name="status" defaultValue={sp.status ?? ''} aria-label="Filter status" className="h-11 px-3 text-sm bg-bg border border-rule-strong rounded-sm">
+            <select name="status" defaultValue={sp.status ?? ''} aria-label="Filter status" className="h-11 px-3 text-sm bg-bg border border-rule-strong rounded-full">
               <option value="">All statuses</option>
               {Object.entries(STATUS_LABELS).map(([k, lbl]) => (
                 <option key={k} value={k}>{t(lbl, locale)}</option>
               ))}
             </select>
-            <input name="issuer" type="text" defaultValue={sp.issuer ?? ''} placeholder="Issuing authority" aria-label="Issuing authority" className="h-11 px-3 text-sm bg-bg border border-rule-strong rounded-sm" />
+            <input name="issuer" type="text" defaultValue={sp.issuer ?? ''} placeholder="Issuing authority" aria-label="Issuing authority" className="h-11 px-3 text-sm bg-bg border border-rule-strong rounded-full" />
           </div>
         </details>
       </form>
@@ -110,14 +110,14 @@ export default async function SearchPage({
         </p>
 
         {hits.length === 0 ? (
-          <div className="bg-bg-elevated border border-rule rounded-sm p-8 space-y-2">
+          <div className="bg-bg-elevated border border-rule rounded-2xl p-8 space-y-2">
             <h2 className="font-display text-2xl text-ink">No matching records</h2>
             <p className="text-sm text-ink-secondary">
               Your query was kept unchanged. Try searching by a shorter keyword, a permanent ID such as #UI10DM01, a state name, or clear the advanced filters.
             </p>
           </div>
         ) : (
-          <ul className="bg-bg-elevated border border-rule rounded-sm divide-y divide-rule">
+          <ul className="bg-bg-elevated border border-rule rounded-2xl divide-y divide-rule">
             {hits.map((hit) => {
               const c = hit.caseRecord;
               return (
@@ -125,16 +125,16 @@ export default async function SearchPage({
                   <div className="space-y-1.5 min-w-0">
                     <div className="flex flex-wrap items-center gap-2 text-xs">
                       <span className="font-mono text-saffron font-medium">{formatCaseIdDisplay(c.caseId)}</span>
-                      <span className={`px-2 py-0.5 border rounded-sm ${statusColorClasses(c.status)}`}>
+                      <span className={`px-2 py-0.5 border rounded-full ${statusColorClasses(c.status)}`}>
                         {t(STATUS_LABELS[c.status], locale)}
                       </span>
                       {hit.matchType === 'approximate' ? (
-                        <span className="px-2 py-0.5 border border-rule bg-bg-subtle rounded-sm text-ink-muted">
+                        <span className="px-2 py-0.5 border border-rule bg-bg-subtle rounded-full text-ink-muted">
                           Approximate match
                         </span>
                       ) : null}
                       {c.isDemoFixture ? (
-                        <span className="font-mono text-[11px] px-1.5 py-0.5 border border-saffron-border bg-saffron-soft text-saffron rounded-sm">
+                        <span className="font-mono text-[11px] px-1.5 py-0.5 border border-saffron-border bg-saffron-soft text-saffron rounded-full">
                           DEMO
                         </span>
                       ) : null}

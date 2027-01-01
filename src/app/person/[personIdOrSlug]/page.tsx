@@ -24,7 +24,7 @@ export default async function PersonProfilePage({ params }: { params: Promise<{ 
         <div className="flex flex-wrap items-center gap-3">
           <h1 className="font-display text-4xl font-semibold text-ink">{person.fullName}</h1>
           {person.isDemoFixture ? (
-            <span className="font-mono text-xs px-2 py-0.5 border border-saffron-border bg-saffron-soft text-saffron rounded-sm">
+            <span className="font-mono text-xs px-2 py-0.5 border border-saffron-border bg-saffron-soft text-saffron rounded-full">
               DEMO FIXTURE
             </span>
           ) : null}
@@ -46,7 +46,7 @@ export default async function PersonProfilePage({ params }: { params: Promise<{ 
         <h2 className="font-display text-2xl font-semibold text-ink">Associated Records</h2>
         <ul className="space-y-3">
           {linkedCases.map((c) => (
-            <li key={c.caseId} className="bg-bg-elevated border border-rule rounded-sm p-4">
+            <li key={c.caseId} className="bg-bg-elevated border border-rule rounded-2xl p-4">
               <span className="font-mono text-xs text-ink-muted mr-2">#{c.caseId}</span>
               <Link href={`/case/${c.caseId}`} className="font-display text-xl text-ink hover:text-saffron">
                 {t(c.title, locale)}

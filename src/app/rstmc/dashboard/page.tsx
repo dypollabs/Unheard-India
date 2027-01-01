@@ -45,14 +45,14 @@ export default async function AdminDashboardPage() {
           { label: 'MCP approvals', value: pendingApprovals, href: '/rstmc/mcp' },
           { label: 'Audit events', value: auditCount, href: '/rstmc/audit' },
         ].map((stat) => (
-          <Link key={stat.label} href={stat.href} className="bg-bg-elevated border border-rule rounded-sm p-5 hover:border-saffron transition-colors">
+          <Link key={stat.label} href={stat.href} className="bg-bg-elevated border border-rule rounded-2xl p-5 hover:border-saffron transition-colors">
             <dt className="text-xs text-ink-muted">{stat.label}</dt>
             <dd className="font-display text-3xl font-semibold text-ink tabular-nums mt-1">{stat.value}</dd>
           </Link>
         ))}
       </dl>
 
-      <section className="bg-bg-elevated border border-rule rounded-sm p-6 space-y-3">
+      <section className="bg-bg-elevated border border-rule rounded-2xl p-6 space-y-3">
         <h2 className="font-display text-2xl font-semibold text-ink">Integration Health</h2>
         <ul className="divide-y divide-rule text-sm">
           <li className="py-2.5 flex justify-between gap-2">

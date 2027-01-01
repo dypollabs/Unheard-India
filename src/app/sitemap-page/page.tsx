@@ -58,7 +58,7 @@ export default async function SitemapPage() {
             <ul className="flex flex-wrap gap-2">
               {years.map((y) => (
                 <li key={y}>
-                  <Link href={`/archive/year/${y}`} className="font-mono text-xs px-3 py-1.5 border border-rule-strong rounded-sm hover:border-saffron">{y}</Link>
+                  <Link href={`/archive/year/${y}`} className="font-mono text-xs px-3 py-1.5 border border-rule-strong rounded-full hover:border-saffron">{y}</Link>
                 </li>
               ))}
             </ul>

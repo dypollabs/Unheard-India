@@ -22,37 +22,39 @@ export function CaseCard({ record, locale, variant = 'standard', priority = fals
 
   if (variant === 'compact') {
     return (
-      <article className="py-4 border-b border-rule flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
-        <div className="min-w-0 space-y-1">
+      <article className="mb-3 p-4 rounded-2xl bg-bg-elevated border border-rule hover:border-saffron-border shadow-[var(--shadow-card)] hover:shadow-[var(--shadow-card-hover)] transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="min-w-0 space-y-1.5">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="font-mono text-xs text-ink-muted tabular-nums">
+            <span className="font-mono text-xs px-2.5 py-0.5 rounded-full bg-bg-subtle text-ink-secondary tabular-nums">
               {formatCaseIdDisplay(record.caseId)}
             </span>
             {record.isDemoFixture ? (
-              <span className="text-[11px] font-medium px-1.5 py-0.5 border border-saffron-border/70 bg-saffron-soft text-saffron rounded-sm">
+              <span className="text-[11px] font-semibold px-2.5 py-0.5 bg-saffron-soft text-saffron border border-saffron-border/50 rounded-full">
                 DEMO
               </span>
             ) : null}
-            <span className={`text-xs px-2 py-0.5 border rounded-sm ${statusColorClasses(record.status)}`}>
+            <span className={`text-xs font-medium px-2.5 py-0.5 border rounded-full ${statusColorClasses(record.status)}`}>
               {t(STATUS_LABELS[record.status], locale)}
             </span>
           </div>
-          <h3 className="font-display text-lg font-medium text-ink leading-snug">
+          <h3 className="font-display text-lg font-semibold text-ink leading-snug">
             <Link href={href} className="hover:text-saffron transition-colors">
               {t(record.title, locale)}
             </Link>
           </h3>
         </div>
-        <div className="text-xs text-ink-muted sm:text-right shrink-0 tabular-nums font-mono">
-          <div>{record.yearStarted}</div>
-          <div>{stateLabel}</div>
+        <div className="text-xs text-ink-secondary sm:text-right shrink-0 tabular-nums font-mono flex sm:flex-col items-center sm:items-end gap-1.5">
+          <span className="px-2.5 py-0.5 rounded-full bg-chakra-soft text-chakra-indigo font-semibold">
+            {record.yearStarted}
+          </span>
+          <span className="text-ink-muted">{stateLabel}</span>
         </div>
       </article>
     );
   }
 
   return (
-    <article className="group bg-bg-elevated border border-rule rounded-sm overflow-hidden flex flex-col h-full">
+    <article className="group bg-bg-elevated border border-rule hover:border-saffron-border/80 rounded-3xl shadow-[var(--shadow-card)] hover:shadow-[var(--shadow-card-hover)] hover:-translate-y-0.5 transition-all overflow-hidden flex flex-col h-full">
       {/* Keep text strictly off cover photography per Section 2.4 & 4.2 */}
       <Link href={href} className="block relative w-full aspect-[4/3] overflow-hidden bg-bg-subtle">
         <Image
@@ -66,29 +68,29 @@ export function CaseCard({ record, locale, variant = 'standard', priority = fals
               ? '(max-width: 1024px) 100vw, 58vw'
               : '(max-width: 768px) 100vw, 33vw'
           }
-          className="w-full h-full object-cover"
+          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
         />
       </Link>
 
-      <div className={`flex flex-col flex-1 ${variant === 'featured-main' ? 'p-6 sm:p-7 gap-4' : 'p-5 gap-3'}`}>
+      <div className={`flex flex-col flex-1 ${variant === 'featured-main' ? 'p-6 sm:p-7 gap-4' : 'p-5 sm:p-6 gap-3'}`}>
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
           <div className="flex items-center gap-2">
-            <span className="font-mono text-ink-muted tabular-nums">
+            <span className="font-mono px-2.5 py-1 rounded-full bg-bg-subtle text-ink-secondary tabular-nums font-medium">
               {formatCaseIdDisplay(record.caseId)}
             </span>
             {record.isDemoFixture ? (
-              <span className="font-mono text-[11px] px-1.5 py-0.5 border border-saffron-border/70 bg-saffron-soft text-saffron rounded-sm">
+              <span className="font-mono text-[11px] font-semibold px-2.5 py-1 border border-saffron-border/60 bg-saffron-soft text-saffron rounded-full">
                 DEMO
               </span>
             ) : null}
           </div>
-          <span className={`px-2 py-0.5 border rounded-sm font-medium ${statusColorClasses(record.status)}`}>
+          <span className={`px-3 py-1 border rounded-full font-semibold ${statusColorClasses(record.status)}`}>
             {t(STATUS_LABELS[record.status], locale)}
           </span>
         </div>
 
         <h3
-          className={`font-display font-medium text-ink leading-snug ${
+          className={`font-display font-semibold text-ink leading-snug ${
             variant === 'featured-main' ? 'text-2xl sm:text-3xl' : 'text-xl'
           }`}
         >
@@ -102,12 +104,12 @@ export function CaseCard({ record, locale, variant = 'standard', priority = fals
         </p>
 
         {/* Adaptive 3-milestone summary revealed on desktop hover or available natively for touch */}
-        <details className="mt-auto pt-3 border-t border-rule text-xs text-ink-muted group-hover:text-ink-secondary">
-          <summary className="list-none flex items-center justify-between gap-2 min-h-[32px] font-medium">
-            <span>{stateLabel || 'India'}</span>
-            <span className="font-mono tabular-nums">{formatDateShort(record.lastUpdatedAt, locale)}</span>
+        <details className="mt-auto px-4 py-2.5 rounded-2xl bg-bg-subtle/70 border border-rule text-xs text-ink-secondary">
+          <summary className="list-none flex items-center justify-between gap-2 min-h-[28px] font-semibold">
+            <span className="text-chakra-indigo">{stateLabel || 'India'}</span>
+            <span className="font-mono tabular-nums text-ink-muted">{formatDateShort(record.lastUpdatedAt, locale)}</span>
           </summary>
-          <dl className="mt-2 pt-2 border-t border-rule/60 space-y-1 text-xs">
+          <dl className="mt-2 pt-2 border-t border-rule space-y-1.5 text-xs">
             <div className="flex justify-between gap-2">
               <dt className="text-ink-muted">Started</dt>
               <dd className="text-ink text-right">{record.milestones.started}</dd>

@@ -38,7 +38,7 @@ export default async function YearArchivePage({ params }: { params: Promise<{ ye
           ))}
         </div>
       ) : (
-        <p className="text-sm text-ink-muted bg-bg-elevated border border-rule rounded-sm p-8">
+        <p className="text-sm text-ink-muted bg-bg-elevated border border-rule rounded-2xl p-8">
           No records initiated in {yearNum} are currently loaded.
         </p>
       )}
@@ -48,7 +48,7 @@ export default async function YearArchivePage({ params }: { params: Promise<{ ye
           <h2 className="font-display text-2xl font-semibold text-ink">Timeline Events in {yearNum}</h2>
           <ul className="space-y-3">
             {yearEvents.map((ev) => (
-              <li key={ev.id} className="bg-bg-elevated border border-rule rounded-sm p-4 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+              <li key={ev.id} className="bg-bg-elevated border border-rule rounded-2xl p-4 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
                 <div>
                   <span className="font-mono text-xs text-saffron mr-2">{ev.displayDate}</span>
                   <Link href={`/case/${ev.caseId}#${ev.id}`} className="font-display text-lg text-ink hover:text-saffron">

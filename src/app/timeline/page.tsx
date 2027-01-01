@@ -34,18 +34,18 @@ export default async function TimelinePage() {
       {events.length > 0 ? (
         <ol className="space-y-4 border-l-2 border-rule-strong pl-5 sm:pl-8 max-w-4xl">
           {events.map((ev) => (
-            <li key={ev.id} className="bg-bg-elevated border border-rule rounded-sm p-5 space-y-2">
+            <li key={ev.id} className="bg-bg-elevated border border-rule rounded-2xl p-5 space-y-2">
               <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="font-mono text-saffron font-medium tabular-nums">{ev.displayDate}</span>
                   <span className="font-mono text-ink-muted">{formatCaseIdDisplay(ev.caseId)}</span>
                   {ev.isDemo ? (
-                    <span className="font-mono text-[11px] px-1.5 py-0.5 border border-saffron-border bg-saffron-soft text-saffron rounded-sm">
+                    <span className="font-mono text-[11px] px-1.5 py-0.5 border border-saffron-border bg-saffron-soft text-saffron rounded-full">
                       DEMO
                     </span>
                   ) : null}
                 </div>
-                <span className={`px-2 py-0.5 border rounded-sm font-medium ${claimColorClasses(ev.claimType)}`}>
+                <span className={`px-2 py-0.5 border rounded-full font-medium ${claimColorClasses(ev.claimType)}`}>
                   {t(CLAIM_LABELS[ev.claimType], locale)}
                 </span>
               </div>
@@ -63,7 +63,7 @@ export default async function TimelinePage() {
           ))}
         </ol>
       ) : (
-        <p className="text-sm text-ink-muted bg-bg-elevated border border-rule rounded-sm p-8">
+        <p className="text-sm text-ink-muted bg-bg-elevated border border-rule rounded-2xl p-8">
           No published timeline events loaded yet.
         </p>
       )}

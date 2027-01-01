@@ -92,7 +92,7 @@ export default async function AdminSectionPage({ params }: { params: Promise<{ s
         <p className="text-sm text-ink-secondary">{info.summary}</p>
       </div>
 
-      <div className="bg-bg-elevated border border-rule rounded-sm p-6 space-y-3 text-sm">
+      <div className="bg-bg-elevated border border-rule rounded-2xl p-6 space-y-3 text-sm">
         <div>
           <span className="text-ink-muted">Backed PostgreSQL tables: </span>
           <code className="font-mono text-xs text-ink">{info.schemaTable}</code>

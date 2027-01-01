@@ -35,7 +35,7 @@ export default async function CategoryDetailPage({ params }: { params: Promise<{
           ))}
         </div>
       ) : (
-        <p className="text-sm text-ink-muted bg-bg-elevated border border-rule rounded-sm p-8">
+        <p className="text-sm text-ink-muted bg-bg-elevated border border-rule rounded-2xl p-8">
           No published records in this category yet.
         </p>
       )}

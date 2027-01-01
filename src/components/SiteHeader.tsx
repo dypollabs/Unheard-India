@@ -96,25 +96,26 @@ export function SiteHeader({ locale, dict }: SiteHeaderProps) {
             className="flex items-center gap-2.5 whitespace-nowrap group min-h-[44px]"
             aria-label={dict.brandName}
           >
-            {/* Neutral 3-line geometric editorial placeholder until official logo asset is supplied */}
-            <svg
-              width="20"
-              height="20"
-              viewBox="0 0 24 24"
-              fill="none"
-              aria-hidden="true"
-              className="shrink-0"
-            >
-              <line x1="5" y1="19" x2="9" y2="5" stroke="var(--saffron)" strokeWidth="2.4" strokeLinecap="round" />
-              <line x1="11" y1="19" x2="15" y2="5" stroke="var(--ink)" strokeWidth="2.4" strokeLinecap="round" />
-              <line x1="17" y1="19" x2="21" y2="5" stroke="var(--india-green)" strokeWidth="2.4" strokeLinecap="round" />
-            </svg>
-            <span className="font-display text-lg sm:text-xl font-semibold tracking-tight text-ink">
+            {/* Circular placeholder medallion with tricolour diagonal strokes until official logo is supplied */}
+            <span className="w-9 h-9 rounded-full bg-saffron-soft border border-saffron-border/50 inline-flex items-center justify-center shrink-0 transition-transform group-hover:rotate-6">
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                aria-hidden="true"
+              >
+                <line x1="5" y1="19" x2="9" y2="5" stroke="var(--saffron-vivid)" strokeWidth="2.8" strokeLinecap="round" />
+                <line x1="11" y1="19" x2="15" y2="5" stroke="var(--chakra-indigo)" strokeWidth="2.8" strokeLinecap="round" />
+                <line x1="17" y1="19" x2="21" y2="5" stroke="var(--india-green-vivid)" strokeWidth="2.8" strokeLinecap="round" />
+              </svg>
+            </span>
+            <span className="font-display text-lg sm:text-xl font-bold tracking-tight text-ink">
               {dict.brandName}
             </span>
           </Link>
 
-          <nav aria-label="Primary" className="hidden lg:flex items-center gap-1">
+          <nav aria-label="Primary" className="hidden lg:flex items-center gap-1.5">
             {primaryLinks.map((item) => {
               const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
               return (
@@ -122,9 +123,9 @@ export function SiteHeader({ locale, dict }: SiteHeaderProps) {
                   key={item.href}
                   href={item.href}
                   aria-current={active ? 'page' : undefined}
-                  className={`px-3 py-2 text-sm whitespace-nowrap rounded-sm transition-colors min-h-[44px] inline-flex items-center ${
+                  className={`px-4 py-2 text-sm whitespace-nowrap rounded-full transition-colors min-h-[40px] inline-flex items-center ${
                     active
-                      ? 'text-saffron font-semibold underline decoration-saffron decoration-2 underline-offset-[10px]'
+                      ? 'bg-saffron-soft text-saffron font-semibold border border-saffron-border/50'
                       : 'text-ink-secondary hover:text-ink hover:bg-bg-subtle'
                   }`}
                 >
@@ -139,7 +140,7 @@ export function SiteHeader({ locale, dict }: SiteHeaderProps) {
                 onClick={() => setIndexOpen((v) => !v)}
                 aria-expanded={indexOpen}
                 aria-controls="header-index-panel"
-                className="px-3 py-2 text-sm whitespace-nowrap text-ink-secondary hover:text-ink hover:bg-bg-subtle rounded-sm min-h-[44px] inline-flex items-center gap-1"
+                className="px-4 py-2 text-sm whitespace-nowrap text-ink-secondary hover:text-ink hover:bg-bg-subtle rounded-full min-h-[40px] inline-flex items-center gap-1 transition-colors"
               >
                 {dict.nav.more}
                 <ChevronDown className="w-4 h-4" aria-hidden="true" />
@@ -147,7 +148,7 @@ export function SiteHeader({ locale, dict }: SiteHeaderProps) {
               {indexOpen ? (
                 <div
                   id="header-index-panel"
-                  className="absolute left-0 top-full mt-1 w-56 bg-bg-elevated border border-rule p-2 shadow-[var(--shadow-card)] rounded-sm z-50"
+                  className="absolute left-0 top-full mt-2 w-60 bg-bg-elevated border border-rule p-2 shadow-[var(--shadow-card-hover)] rounded-2xl z-50"
                 >
                   <ul className="space-y-0.5">
                     {expandedLinks.map((item) => (
@@ -155,7 +156,7 @@ export function SiteHeader({ locale, dict }: SiteHeaderProps) {
                         <Link
                           href={item.href}
                           onClick={() => setIndexOpen(false)}
-                          className="block px-3 py-2 text-sm text-ink-secondary hover:text-ink hover:bg-bg-subtle rounded-sm"
+                          className="block px-3.5 py-2 text-sm text-ink-secondary hover:text-saffron hover:bg-saffron-soft/70 rounded-full transition-colors"
                         >
                           {item.label}
                         </Link>
@@ -174,14 +175,14 @@ export function SiteHeader({ locale, dict }: SiteHeaderProps) {
               {dict.nav.searchPlaceholder}
             </label>
             <div className="relative flex items-center w-full">
-              <Search className="w-4 h-4 text-ink-muted absolute left-3 pointer-events-none" aria-hidden="true" />
+              <Search className="w-4 h-4 text-saffron absolute left-4 pointer-events-none" aria-hidden="true" />
               <input
                 id="header-search-input"
                 type="search"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder={dict.nav.searchPlaceholder}
-                className="w-full h-11 pl-9 pr-3 text-sm bg-bg border border-rule-strong rounded-sm text-ink placeholder:text-ink-muted focus:border-chakra-indigo"
+                className="w-full h-11 pl-10 pr-4 text-sm bg-bg border border-rule-strong rounded-full text-ink placeholder:text-ink-muted focus:border-chakra-vivid transition-colors"
               />
             </div>
           </form>
@@ -194,13 +195,13 @@ export function SiteHeader({ locale, dict }: SiteHeaderProps) {
               role="switch"
               aria-checked={locale === 'hi'}
               aria-label={locale === 'en' ? 'Switch site language to Hindi' : 'Switch site language to English'}
-              className="relative inline-flex items-center w-[68px] h-11 px-1 rounded-full border border-rule-strong bg-bg-subtle shrink-0"
+              className="relative inline-flex items-center w-[72px] h-11 px-1 rounded-full border border-saffron-border/70 bg-saffron-soft shrink-0 transition-colors"
             >
               <span
-                className={`inline-flex items-center justify-center w-8 h-8 rounded-full text-xs font-semibold transition-transform ${
+                className={`inline-flex items-center justify-center w-8 h-8 rounded-full text-xs font-bold shadow-sm transition-transform ${
                   locale === 'hi'
-                    ? 'translate-x-[26px] bg-saffron text-bg-elevated'
-                    : 'translate-x-0 bg-ink text-bg'
+                    ? 'translate-x-[30px] bg-saffron-vivid text-white'
+                    : 'translate-x-0 bg-chakra-indigo text-white'
                 }`}
               >
                 {locale === 'hi' ? 'हिं' : 'En'}
@@ -214,7 +215,7 @@ export function SiteHeader({ locale, dict }: SiteHeaderProps) {
             aria-expanded={menuOpen}
             aria-controls="mobile-nav-drawer"
             aria-label={menuOpen ? dict.nav.closeMenu : dict.nav.menu}
-            className="lg:hidden inline-flex items-center gap-1.5 px-3 h-11 border border-rule-strong rounded-sm text-sm text-ink bg-bg shrink-0"
+            className="lg:hidden inline-flex items-center gap-1.5 px-4 h-11 border border-rule-strong rounded-full text-sm font-medium text-ink bg-bg-subtle hover:bg-bg-muted shrink-0"
           >
             {menuOpen ? <X className="w-4 h-4" aria-hidden="true" /> : <Menu className="w-4 h-4" aria-hidden="true" />}
             <span>{dict.nav.menu}</span>
@@ -223,7 +224,7 @@ export function SiteHeader({ locale, dict }: SiteHeaderProps) {
       </div>
 
       {menuOpen ? (
-        <div id="mobile-nav-drawer" className="lg:hidden border-t border-rule bg-bg-elevated px-4 py-5 space-y-5">
+        <div id="mobile-nav-drawer" className="lg:hidden border-t border-rule bg-bg-elevated px-4 py-5 space-y-5 shadow-[var(--shadow-card)]">
           <form onSubmit={handleSearch} role="search" className="flex items-center gap-2">
             <label htmlFor="mobile-search-input" className="sr-only">
               {dict.nav.searchPlaceholder}
@@ -234,23 +235,23 @@ export function SiteHeader({ locale, dict }: SiteHeaderProps) {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={dict.nav.searchPlaceholder}
-              className="flex-1 min-w-0 h-11 px-3 text-base bg-bg border border-rule-strong rounded-sm text-ink placeholder:text-ink-muted"
+              className="flex-1 min-w-0 h-11 px-4 text-base bg-bg border border-rule-strong rounded-full text-ink placeholder:text-ink-muted"
             />
             <button
               type="submit"
-              className="h-11 px-4 bg-ink text-bg text-sm font-medium rounded-sm whitespace-nowrap shrink-0"
+              className="h-11 px-5 bg-saffron-vivid text-white text-sm font-semibold rounded-full whitespace-nowrap shrink-0 hover:bg-saffron transition-colors"
             >
               {dict.nav.searchButton}
             </button>
           </form>
 
-          <nav aria-label="Mobile" className="grid grid-cols-2 gap-1">
+          <nav aria-label="Mobile" className="grid grid-cols-2 gap-1.5">
             {[...primaryLinks, ...expandedLinks].map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
                 onClick={() => setMenuOpen(false)}
-                className="px-3 py-2.5 text-sm text-ink-secondary hover:text-ink hover:bg-bg-subtle rounded-sm min-h-[44px] flex items-center"
+                className="px-4 py-2.5 text-sm font-medium text-ink-secondary hover:text-saffron hover:bg-saffron-soft/70 rounded-full min-h-[44px] flex items-center transition-colors"
               >
                 {item.label}
               </Link>

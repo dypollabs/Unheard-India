@@ -69,7 +69,7 @@ export function ArchiveExplorer({
 
   return (
     <div className="space-y-6">
-      <div className="bg-bg-elevated border border-rule rounded-sm p-4 sm:p-5 space-y-4">
+      <div className="bg-bg-elevated border border-rule rounded-2xl p-4 sm:p-5 space-y-4">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
           <div className="lg:col-span-2">
             <label htmlFor="archive-q" className="text-xs font-medium text-ink-secondary block mb-1">
@@ -81,7 +81,7 @@ export function ArchiveExplorer({
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Filter title, ID, location"
-              className="w-full h-11 px-3 text-base sm:text-sm bg-bg border border-rule-strong rounded-sm text-ink"
+              className="w-full h-11 px-3 text-base sm:text-sm bg-bg border border-rule-strong rounded-full text-ink"
             />
           </div>
 
@@ -93,7 +93,7 @@ export function ArchiveExplorer({
               id="archive-cat"
               value={category}
               onChange={(e) => setCategory(e.target.value)}
-              className="w-full h-11 px-2.5 text-base sm:text-sm bg-bg border border-rule-strong rounded-sm text-ink"
+              className="w-full h-11 px-2.5 text-base sm:text-sm bg-bg border border-rule-strong rounded-full text-ink"
             >
               <option value="">All categories</option>
               {categories.map((cat) => (
@@ -112,7 +112,7 @@ export function ArchiveExplorer({
               id="archive-state"
               value={stateSlug}
               onChange={(e) => setStateSlug(e.target.value)}
-              className="w-full h-11 px-2.5 text-base sm:text-sm bg-bg border border-rule-strong rounded-sm text-ink"
+              className="w-full h-11 px-2.5 text-base sm:text-sm bg-bg border border-rule-strong rounded-full text-ink"
             >
               <option value="">All States/UTs</option>
               {states.map((st) => (
@@ -131,7 +131,7 @@ export function ArchiveExplorer({
               id="archive-status"
               value={status}
               onChange={(e) => setStatus(e.target.value)}
-              className="w-full h-11 px-2.5 text-base sm:text-sm bg-bg border border-rule-strong rounded-sm text-ink"
+              className="w-full h-11 px-2.5 text-base sm:text-sm bg-bg border border-rule-strong rounded-full text-ink"
             >
               <option value="">All statuses</option>
               {Object.entries(STATUS_LABELS).map(([k, label]) => (
@@ -152,7 +152,7 @@ export function ArchiveExplorer({
               id="archive-year"
               value={year}
               onChange={(e) => setYear(e.target.value)}
-              className="h-10 px-2.5 text-sm bg-bg border border-rule-strong rounded-sm text-ink"
+              className="h-10 px-2.5 text-sm bg-bg border border-rule-strong rounded-full text-ink"
             >
               <option value="">All years</option>
               {years.map((y) => (
@@ -175,7 +175,7 @@ export function ArchiveExplorer({
             ) : null}
           </div>
 
-          <div role="group" aria-label="Archive display layout" className="inline-flex border border-rule-strong rounded-sm overflow-hidden">
+          <div role="group" aria-label="Archive display layout" className="inline-flex border border-rule-strong rounded-2xl overflow-hidden">
             <button
               type="button"
               onClick={() => setView('grid')}
@@ -205,7 +205,7 @@ export function ArchiveExplorer({
       </div>
 
       {filtered.length === 0 ? (
-        <div className="bg-bg-elevated border border-rule rounded-sm p-10 text-center space-y-3">
+        <div className="bg-bg-elevated border border-rule rounded-2xl p-10 text-center space-y-3">
           <h2 className="font-display text-2xl font-medium text-ink">No matching records found</h2>
           <p className="text-sm text-ink-secondary">
             Try clearing one or more filters or broadening the search term. Unheard India never hides empty results behind invented records.
@@ -213,7 +213,7 @@ export function ArchiveExplorer({
           <button
             type="button"
             onClick={resetFilters}
-            className="px-4 h-11 text-sm font-medium bg-ink text-bg rounded-sm hover:bg-saffron"
+            className="px-4 h-11 text-sm font-medium bg-ink text-bg rounded-full hover:bg-saffron"
           >
             Clear all filters
           </button>
@@ -225,7 +225,7 @@ export function ArchiveExplorer({
           ))}
         </div>
       ) : (
-        <div className="bg-bg-elevated border border-rule rounded-sm px-5 divide-y divide-rule">
+        <div className="bg-bg-elevated border border-rule rounded-2xl px-5 divide-y divide-rule">
           {filtered.map((c) => (
             <CaseCard key={c.caseId} record={c} locale={locale} variant="compact" />
           ))}

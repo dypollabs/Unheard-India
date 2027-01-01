@@ -40,7 +40,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   return (
     <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10 py-8">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        <aside className="lg:col-span-3 bg-bg-elevated border border-rule rounded-sm p-4 space-y-4">
+        <aside className="lg:col-span-3 bg-bg-elevated border border-rule rounded-2xl p-4 space-y-4">
           <div className="border-b border-rule pb-3">
             <div className="font-mono text-xs text-saffron">/rstmc · Signed in</div>
             <div className="font-medium text-ink text-sm">{admin.displayName}</div>
@@ -51,14 +51,14 @@ export default async function AdminLayout({ children }: { children: React.ReactN
               <Link
                 key={item.href}
                 href={item.href}
-                className="px-3 py-2 text-sm text-ink-secondary hover:text-ink hover:bg-bg-subtle rounded-sm min-h-[40px] flex items-center"
+                className="px-3 py-2 text-sm text-ink-secondary hover:text-ink hover:bg-bg-subtle rounded-full min-h-[40px] flex items-center"
               >
                 {item.label}
               </Link>
             ))}
           </nav>
           <form action="/api/auth/logout" method="post" className="pt-2 border-t border-rule">
-            <button type="submit" className="w-full h-10 text-xs font-medium border border-rule-strong rounded-sm text-ink hover:bg-bg-subtle">
+            <button type="submit" className="w-full h-10 text-xs font-medium border border-rule-strong rounded-full text-ink hover:bg-bg-subtle">
               Sign out
             </button>
           </form>

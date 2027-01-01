@@ -24,7 +24,7 @@ export default async function PeoplePage() {
       {people.length > 0 ? (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           {people.map((person) => (
-            <article key={person.id} className="bg-bg-elevated border border-rule rounded-sm p-6 space-y-3 flex flex-col">
+            <article key={person.id} className="bg-bg-elevated border border-rule rounded-2xl p-6 space-y-3 flex flex-col">
               <div className="flex items-start justify-between gap-2">
                 <h2 className="font-display text-2xl font-semibold text-ink">
                   <Link href={`/person/${person.slug}`} className="hover:text-saffron">
@@ -32,7 +32,7 @@ export default async function PeoplePage() {
                   </Link>
                 </h2>
                 {person.isDemoFixture ? (
-                  <span className="font-mono text-[11px] px-1.5 py-0.5 border border-saffron-border bg-saffron-soft text-saffron rounded-sm shrink-0">
+                  <span className="font-mono text-[11px] px-1.5 py-0.5 border border-saffron-border bg-saffron-soft text-saffron rounded-full shrink-0">
                     DEMO
                   </span>
                 ) : null}
@@ -46,7 +46,7 @@ export default async function PeoplePage() {
           ))}
         </div>
       ) : (
-        <p className="text-sm text-ink-muted bg-bg-elevated border border-rule rounded-sm p-8">
+        <p className="text-sm text-ink-muted bg-bg-elevated border border-rule rounded-2xl p-8">
           No public profiles currently loaded.
         </p>
       )}

@@ -2,76 +2,86 @@
 
 :root {
   color-scheme: light;
-  --bg: #FAF7F1;
-  --bg-elevated: #FFFDF9;
-  --bg-subtle: #F2ECE0;
-  --bg-muted: #E8DFCF;
-  --ink: #1B1917;
-  --ink-secondary: #4A433B;
-  --ink-muted: #63594F;
-  --rule: #D7CCB8;
-  --rule-strong: #9C8B71;
+  --bg: #FFF9F2;
+  --bg-elevated: #FFFFFF;
+  --bg-subtle: #FFF0DE;
+  --bg-muted: #FFE2C2;
+  --ink: #181226;
+  --ink-secondary: #3E3552;
+  --ink-muted: #5E5470;
+  --rule: #F0D9C4;
+  --rule-strong: #D9A77E;
 
-  --saffron: #A5440F;
-  --saffron-soft: #F6E6D7;
-  --saffron-border: #C98253;
-  --india-green: #1E6045;
-  --india-green-soft: #E3EEE8;
-  --chakra-indigo: #1D3557;
-  --chakra-soft: #E6ECF3;
+  --saffron: #B43C0A;
+  --saffron-vivid: #EA580C;
+  --saffron-soft: #FFEDD5;
+  --saffron-border: #F97316;
+  --india-green: #065F46;
+  --india-green-vivid: #059669;
+  --india-green-soft: #D1FAE5;
+  --chakra-indigo: #1E3A8A;
+  --chakra-vivid: #2563EB;
+  --chakra-soft: #DBEAFE;
 
-  --status-unresolved: #9A2B2B;
-  --status-unresolved-soft: #F6E4E2;
-  --status-review: #7E530A;
-  --status-review-soft: #F6EED9;
+  --status-unresolved: #9F1239;
+  --status-unresolved-soft: #FFE4E6;
+  --status-review: #854D0E;
+  --status-review-soft: #FEF3C7;
 
-  --focus-ring: #1D3557;
+  --focus-ring: #2563EB;
   --tricolour-thread: linear-gradient(
     90deg,
-    rgba(184, 78, 20, 0.55) 0%,
-    rgba(184, 78, 20, 0.18) 28%,
-    rgba(250, 247, 241, 0.1) 50%,
-    rgba(30, 96, 69, 0.18) 72%,
-    rgba(30, 96, 69, 0.55) 100%
+    #EA580C 0%,
+    #FB923C 28%,
+    #FFF9F2 48%,
+    #2563EB 52%,
+    #059669 76%,
+    #047857 100%
   );
-  --shadow-card: 0 1px 2px rgba(27, 25, 23, 0.04), 0 8px 24px -16px rgba(27, 25, 23, 0.12);
+  --shadow-card: 0 4px 16px -4px rgba(24, 18, 38, 0.08), 0 14px 32px -16px rgba(194, 65, 12, 0.16);
+  --shadow-card-hover: 0 10px 26px -6px rgba(24, 18, 38, 0.12), 0 18px 40px -14px rgba(194, 65, 12, 0.22);
 }
 
 [data-theme="dark"] {
   color-scheme: dark;
-  --bg: #151311;
-  --bg-elevated: #1E1B18;
-  --bg-subtle: #26221E;
-  --bg-muted: #312C26;
-  --ink: #F2ECE1;
-  --ink-secondary: #CFC5B5;
-  --ink-muted: #A89C8B;
-  --rule: #3D362E;
-  --rule-strong: #6E6150;
+  --bg: #120E1A;
+  --bg-elevated: #1C1726;
+  --bg-subtle: #261F33;
+  --bg-muted: #332944;
+  --ink: #FFF8F0;
+  --ink-secondary: #DFD5EB;
+  --ink-muted: #B5A6C7;
+  --rule: #3B304D;
+  --rule-strong: #6D5B85;
 
-  --saffron: #E0864F;
-  --saffron-soft: #362318;
-  --saffron-border: #8A5332;
-  --india-green: #62B08D;
-  --india-green-soft: #182C23;
-  --chakra-indigo: #8FB0D9;
-  --chakra-soft: #1B2636;
+  --saffron: #FDBA74;
+  --saffron-vivid: #FB923C;
+  --saffron-soft: #3B1E12;
+  --saffron-border: #EA580C;
+  --india-green: #6EE7B7;
+  --india-green-vivid: #34D399;
+  --india-green-soft: #103226;
+  --chakra-indigo: #BFDBFE;
+  --chakra-vivid: #60A5FA;
+  --chakra-soft: #1A2B4D;
 
-  --status-unresolved: #E28078;
-  --status-unresolved-soft: #341D1B;
-  --status-review: #DFB35B;
-  --status-review-soft: #322713;
+  --status-unresolved: #FDA4AF;
+  --status-unresolved-soft: #3D1522;
+  --status-review: #FDE68A;
+  --status-review-soft: #3A2B0D;
 
-  --focus-ring: #E0864F;
+  --focus-ring: #FB923C;
   --tricolour-thread: linear-gradient(
     90deg,
-    rgba(224, 134, 79, 0.55) 0%,
-    rgba(224, 134, 79, 0.18) 28%,
-    rgba(21, 19, 17, 0.1) 50%,
-    rgba(98, 176, 141, 0.18) 72%,
-    rgba(98, 176, 141, 0.55) 100%
+    #FB923C 0%,
+    #F97316 28%,
+    #1C1726 48%,
+    #60A5FA 52%,
+    #34D399 76%,
+    #10B981 100%
   );
-  --shadow-card: none;
+  --shadow-card: 0 8px 24px -8px rgba(0, 0, 0, 0.45);
+  --shadow-card-hover: 0 14px 34px -8px rgba(0, 0, 0, 0.6);
 }
 
 @theme inline {
@@ -85,11 +95,14 @@
   --color-rule: var(--rule);
   --color-rule-strong: var(--rule-strong);
   --color-saffron: var(--saffron);
+  --color-saffron-vivid: var(--saffron-vivid);
   --color-saffron-soft: var(--saffron-soft);
   --color-saffron-border: var(--saffron-border);
   --color-india-green: var(--india-green);
+  --color-india-green-vivid: var(--india-green-vivid);
   --color-india-green-soft: var(--india-green-soft);
   --color-chakra-indigo: var(--chakra-indigo);
+  --color-chakra-vivid: var(--chakra-vivid);
   --color-chakra-soft: var(--chakra-soft);
   --color-status-unresolved: var(--status-unresolved);
   --color-status-unresolved-soft: var(--status-unresolved-soft);
@@ -169,43 +182,45 @@
   }
 }
 
-/* Restrained Indian tricolour accent thread */
+/* Vibrant Indian tricolour accent thread */
 .tricolour-thread {
-  height: 2px;
+  height: 3px;
   width: 100%;
   background: var(--tricolour-thread);
 }
 
 /* Subtle stepwell/jali-inspired architectural divider rule */
 .jali-rule {
-  height: 1px;
-  background-image: linear-gradient(
-    to right,
-    var(--rule-strong) 0%,
-    var(--rule-strong) 60%,
-    transparent 60%,
-    transparent 100%
-  );
-  background-size: 10px 1px;
+  height: 2px;
+  background-image: radial-gradient(circle, var(--rule-strong) 1px, transparent 1.2px);
+  background-size: 10px 2px;
   background-repeat: repeat-x;
 }
 
-/* Subtle archival editorial paper vignette without noisy dot grids */
+/* Vibrant Indian marigold, indigo, and emerald surface aura */
+.hero-aura {
+  background-image:
+    radial-gradient(ellipse 60% 55% at 0% 10%, rgba(234, 88, 12, 0.09), transparent 70%),
+    radial-gradient(ellipse 50% 50% at 88% 85%, rgba(5, 150, 105, 0.08), transparent 72%);
+}
+
+[data-theme="dark"] .hero-aura {
+  background-image:
+    radial-gradient(ellipse 60% 55% at 0% 10%, rgba(251, 146, 60, 0.14), transparent 70%),
+    radial-gradient(ellipse 50% 50% at 88% 85%, rgba(52, 211, 153, 0.1), transparent 72%);
+}
+
 .archival-surface {
   background-color: var(--bg-subtle);
-  background-image: radial-gradient(
-    ellipse 80% 50% at 50% 0%,
-    rgba(165, 68, 15, 0.035),
-    transparent 70%
-  );
+  background-image:
+    radial-gradient(ellipse 75% 65% at 10% 0%, rgba(234, 88, 12, 0.1), transparent 65%),
+    radial-gradient(ellipse 65% 65% at 95% 100%, rgba(37, 99, 235, 0.09), transparent 65%);
 }
 
 [data-theme="dark"] .archival-surface {
-  background-image: radial-gradient(
-    ellipse 80% 50% at 50% 0%,
-    rgba(224, 134, 79, 0.05),
-    transparent 70%
-  );
+  background-image:
+    radial-gradient(ellipse 75% 65% at 10% 0%, rgba(251, 146, 60, 0.14), transparent 65%),
+    radial-gradient(ellipse 65% 65% at 95% 100%, rgba(96, 165, 250, 0.11), transparent 65%);
 }
 
 .tabular-nums {
@@ -213,7 +228,8 @@
 }
 
 .site-header {
-  background-color: var(--bg-elevated);
+  background-color: color-mix(in srgb, var(--bg-elevated) 94%, transparent);
+  backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--rule);
   transform: translateY(0);
 }
@@ -246,10 +262,10 @@
   top: 0.75rem;
   left: 0.75rem;
   z-index: 100;
-  padding: 0.6rem 1rem;
-  border-radius: 0.25rem;
-  background-color: var(--ink);
-  color: var(--bg);
+  padding: 0.65rem 1.25rem;
+  border-radius: 9999px;
+  background-color: var(--saffron-vivid);
+  color: #ffffff;
   font-weight: 600;
   transform: translateY(-200%);
 }
@@ -267,19 +283,21 @@
 .dual-range-input::-webkit-slider-thumb {
   pointer-events: auto;
   appearance: none;
-  width: 22px;
-  height: 22px;
+  width: 24px;
+  height: 24px;
   border-radius: 9999px;
-  background: var(--bg-elevated);
-  border: 2px solid var(--saffron);
+  background: var(--saffron-vivid);
+  border: 3px solid var(--bg-elevated);
+  box-shadow: 0 2px 8px rgba(194, 65, 12, 0.35);
   cursor: pointer;
 }
 .dual-range-input::-moz-range-thumb {
   pointer-events: auto;
-  width: 22px;
-  height: 22px;
+  width: 24px;
+  height: 24px;
   border-radius: 9999px;
-  background: var(--bg-elevated);
-  border: 2px solid var(--saffron);
+  background: var(--saffron-vivid);
+  border: 3px solid var(--bg-elevated);
+  box-shadow: 0 2px 8px rgba(194, 65, 12, 0.35);
   cursor: pointer;
 }

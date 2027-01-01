@@ -16,11 +16,11 @@ export default function GlobalError({ reset }: { error: Error; reset: () => void
           <button
             type="button"
             onClick={() => reset()}
-            className="px-5 h-11 bg-ink text-bg text-sm font-medium rounded-sm hover:bg-saffron"
+            className="px-5 h-11 bg-ink text-bg text-sm font-medium rounded-full hover:bg-saffron"
           >
             Try again
           </button>
-          <Link href="/" className="px-5 h-11 inline-flex items-center border border-rule-strong rounded-sm text-sm text-ink hover:bg-bg-subtle">
+          <Link href="/" className="px-5 h-11 inline-flex items-center border border-rule-strong rounded-full text-sm text-ink hover:bg-bg-subtle">
             Return home
           </Link>
         </div>

@@ -41,7 +41,7 @@ export default async function ArchivePage({
             <Link
               key={y}
               href={`/archive/year/${y}`}
-              className="font-mono text-xs px-3 h-10 inline-flex items-center border border-rule-strong rounded-sm bg-bg-elevated text-ink hover:border-saffron hover:text-saffron"
+              className="font-mono text-xs px-3 h-10 inline-flex items-center border border-rule-strong rounded-full bg-bg-elevated text-ink hover:border-saffron hover:text-saffron"
             >
               {y}
             </Link>

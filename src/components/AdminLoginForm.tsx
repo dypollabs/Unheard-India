@@ -41,9 +41,9 @@ export function AdminLoginForm({ dbConfigured }: { dbConfigured: boolean }) {
   }
 
   return (
-    <div className="max-w-md mx-auto bg-bg-elevated border border-rule rounded-sm p-6 sm:p-8 space-y-6">
+    <div className="max-w-md mx-auto bg-bg-elevated border border-rule rounded-2xl p-6 sm:p-8 space-y-6">
       <div className="flex items-center gap-3">
-        <div className="w-10 h-10 rounded-sm bg-chakra-soft text-chakra-indigo flex items-center justify-center shrink-0">
+        <div className="w-10 h-10 rounded-2xl bg-chakra-soft text-chakra-indigo flex items-center justify-center shrink-0">
           <Lock className="w-5 h-5" aria-hidden="true" />
         </div>
         <div>
@@ -53,7 +53,7 @@ export function AdminLoginForm({ dbConfigured }: { dbConfigured: boolean }) {
       </div>
 
       {!dbConfigured ? (
-        <div role="note" className="p-4 border border-saffron-border bg-saffron-soft rounded-sm text-xs text-ink space-y-1.5 leading-relaxed">
+        <div role="note" className="p-4 border border-saffron-border bg-saffron-soft rounded-2xl text-xs text-ink space-y-1.5 leading-relaxed">
           <div className="font-semibold text-saffron">Awaiting Neon PostgreSQL configuration</div>
           <p>
             No default password or bypass URL exists. Set <code className="font-mono">DATABASE_URL</code>, <code className="font-mono">DATABASE_URL_DIRECT</code>, <code className="font-mono">APP_SECRET</code>, and run <code className="font-mono">npm run db:migrate</code> followed by <code className="font-mono">npm run db:bootstrap-owner</code>.
@@ -71,7 +71,7 @@ export function AdminLoginForm({ dbConfigured }: { dbConfigured: boolean }) {
             required
             value={username}
             onChange={(e) => setUsername(e.target.value)}
-            className="w-full h-11 px-3 text-base sm:text-sm bg-bg border border-rule-strong rounded-sm text-ink"
+            className="w-full h-11 px-3 text-base sm:text-sm bg-bg border border-rule-strong rounded-2xl text-ink"
           />
         </div>
 
@@ -84,7 +84,7 @@ export function AdminLoginForm({ dbConfigured }: { dbConfigured: boolean }) {
             required
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            className="w-full h-11 px-3 text-base sm:text-sm bg-bg border border-rule-strong rounded-sm text-ink"
+            className="w-full h-11 px-3 text-base sm:text-sm bg-bg border border-rule-strong rounded-2xl text-ink"
           />
         </div>
 
@@ -101,12 +101,12 @@ export function AdminLoginForm({ dbConfigured }: { dbConfigured: boolean }) {
             placeholder="6-digit code (required once enrolled)"
             value={totpCode}
             onChange={(e) => setTotpCode(e.target.value)}
-            className="w-full h-11 px-3 text-base sm:text-sm bg-bg border border-rule-strong rounded-sm font-mono text-ink"
+            className="w-full h-11 px-3 text-base sm:text-sm bg-bg border border-rule-strong rounded-2xl font-mono text-ink"
           />
         </div>
 
         {error ? (
-          <div role="alert" className="p-3 text-xs border border-status-unresolved/40 bg-status-unresolved-soft text-status-unresolved rounded-sm">
+          <div role="alert" className="p-3 text-xs border border-status-unresolved/40 bg-status-unresolved-soft text-status-unresolved rounded-2xl">
             {error}
           </div>
         ) : null}
@@ -114,7 +114,7 @@ export function AdminLoginForm({ dbConfigured }: { dbConfigured: boolean }) {
         <button
           type="submit"
           disabled={loading}
-          className="w-full h-12 rounded-sm bg-ink text-bg text-sm font-medium hover:bg-saffron disabled:opacity-60 transition-colors"
+          className="w-full h-12 rounded-full bg-ink text-bg text-sm font-medium hover:bg-saffron disabled:opacity-60 transition-colors"
         >
           {loading ? 'Verifying...' : 'Sign in to /rstmc'}
         </button>

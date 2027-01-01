@@ -44,7 +44,7 @@ export default async function InsightsPage() {
           { label: 'Document metadata links', value: stats.totalDocuments },
           { label: 'Archive categories', value: stats.totalCategories },
         ].map((item) => (
-          <div key={item.label} className="bg-bg-elevated border border-rule rounded-sm p-5 space-y-1">
+          <div key={item.label} className="bg-bg-elevated border border-rule rounded-2xl p-5 space-y-1">
             <dt className="text-xs text-ink-muted">{item.label}</dt>
             <dd className="font-display text-4xl font-semibold text-ink tabular-nums">{item.value}</dd>
           </div>
@@ -52,15 +52,15 @@ export default async function InsightsPage() {
       </dl>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-        <section className="bg-bg-elevated border border-rule rounded-sm p-6 space-y-5">
+        <section className="bg-bg-elevated border border-rule rounded-2xl p-6 space-y-5">
           <h2 className="font-display text-2xl font-semibold text-ink">Records initiated by year</h2>
           <div className="space-y-3">
             {years.map(([yr, count]) => (
               <div key={yr} className="grid grid-cols-12 items-center gap-3 text-sm">
                 <span className="col-span-2 font-mono text-ink-secondary tabular-nums">{yr}</span>
-                <div className="col-span-8 h-4 bg-bg-subtle rounded-sm overflow-hidden">
+                <div className="col-span-8 h-4 bg-bg-subtle rounded-2xl overflow-hidden">
                   <div
-                    className="h-full bg-saffron rounded-sm"
+                    className="h-full bg-saffron rounded-full"
                     style={{ width: `${Math.round((count / maxYear) * 100)}%` }}
                   />
                 </div>
@@ -70,7 +70,7 @@ export default async function InsightsPage() {
           </div>
         </section>
 
-        <section className="bg-bg-elevated border border-rule rounded-sm p-6 space-y-5">
+        <section className="bg-bg-elevated border border-rule rounded-2xl p-6 space-y-5">
           <h2 className="font-display text-2xl font-semibold text-ink">Distribution by category</h2>
           <div className="space-y-3">
             {categories.map((cat) => (
@@ -78,9 +78,9 @@ export default async function InsightsPage() {
                 <Link href={`/category/${cat.slug}`} className="col-span-5 text-ink hover:text-saffron truncate">
                   {t(cat.name, locale)}
                 </Link>
-                <div className="col-span-5 h-4 bg-bg-subtle rounded-sm overflow-hidden">
+                <div className="col-span-5 h-4 bg-bg-subtle rounded-2xl overflow-hidden">
                   <div
-                    className="h-full bg-india-green rounded-sm"
+                    className="h-full bg-india-green rounded-full"
                     style={{ width: `${Math.round((cat.caseCount / maxCat) * 100)}%` }}
                   />
                 </div>
@@ -91,7 +91,7 @@ export default async function InsightsPage() {
         </section>
       </div>
 
-      <section className="bg-bg-elevated border border-rule rounded-sm p-6 space-y-4">
+      <section className="bg-bg-elevated border border-rule rounded-2xl p-6 space-y-4">
         <h2 className="font-display text-2xl font-semibold text-ink">Accessible Tabular Breakdown (Status &amp; Records)</h2>
         <div className="overflow-x-auto">
           <table className="w-full text-sm text-left">

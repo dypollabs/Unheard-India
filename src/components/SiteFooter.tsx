@@ -104,16 +104,20 @@ export function SiteFooter({ locale, dict }: SiteFooterProps) {
             type="button"
             onClick={toggleTheme}
             aria-label={theme === 'light' ? `Switch to ${dict.footer.darkMode}` : `Switch to ${dict.footer.lightMode}`}
-            className="inline-flex items-center gap-2 px-4 h-11 rounded-sm border border-rule-strong bg-bg-elevated text-sm text-ink hover:bg-bg-muted self-start sm:self-auto whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-2.5 px-5 h-11 rounded-full border border-rule-strong bg-bg-elevated text-sm font-medium text-ink shadow-[var(--shadow-card)] hover:border-saffron-border hover:bg-saffron-soft/60 transition-colors self-start sm:self-auto whitespace-nowrap shrink-0"
           >
             {theme === 'light' ? (
               <>
-                <Moon className="w-4 h-4 text-chakra-indigo" aria-hidden="true" />
+                <span className="w-7 h-7 rounded-full bg-chakra-soft inline-flex items-center justify-center">
+                  <Moon className="w-4 h-4 text-chakra-indigo" aria-hidden="true" />
+                </span>
                 <span>{dict.footer.darkMode}</span>
               </>
             ) : (
               <>
-                <Sun className="w-4 h-4 text-saffron" aria-hidden="true" />
+                <span className="w-7 h-7 rounded-full bg-saffron-soft inline-flex items-center justify-center">
+                  <Sun className="w-4 h-4 text-saffron" aria-hidden="true" />
+                </span>
                 <span>{dict.footer.lightMode}</span>
               </>
             )}

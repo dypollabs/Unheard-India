@@ -1,34 +1,43 @@
-# Unheard India — design system
+# Unheard India: design system
 
-Material: an editorial print folio about everyday India. The references offered colour and texture cues only; the composition, content and motifs are original.
+A mixed layout: a bold brand hero, a ticker, a bento grid of regions, a filterable story rail, a language band and a contribute panel. Built from scratch. Reference sites gave colour and mood only.
 
-## Palette (tokens in `styles.css`)
-| Token | Value | Source of the idea |
+## Palette (tokens in `styles.css` `:root`)
+| Token | Value | Role |
 | --- | --- | --- |
-| `--paper` | `#F4EDE0` | unbleached khadi |
-| `--paper-deep` | `#E9DEC9` | folded cotton in shade |
-| `--ink` | `#201B16` | tamarind ink |
-| `--indigo` | `#1B2A4A` | natural indigo vat |
-| `--sindoor` | `#B43E2C` | vermilion pigment |
-| `--haldi` | `#C98A2C` | turmeric |
-| `--neem` | `#3D5A45` | muted leaf |
-
-No literal colour or font-family appears outside `:root`.
+| `--cream` | `#FFF3DE` | page ground |
+| `--paper` | `#FFFBF2` | cards and sheets |
+| `--ink` | `#1E1535` | text, outlines, hard shadows |
+| `--indigo` | `#3A2FD6` | language band, primary hover |
+| `--sindoor` | `#C81E55` | primary action, vermilion |
+| `--saffron` / `--marigold` | `#FF8A1F` / `#FFC21A` | tiles, sun, accents |
+| `--teal` | `#00A99D` | tiles, Kannur card |
+| `--magenta` | `#A8207A` | Kutch card, tile |
+| `--mehndi` | `#3E7A2C` | Leh card, tile |
 
 ## Type
-- Display: Fraunces, with Noto Serif Devanagari fallback for Hindi lines.
-- Body: IBM Plex Sans, chosen for its multilingual lineage.
-- Hindi: Noto Serif Devanagari.
+- Display: Bricolage Grotesque 800, tight tracking.
+- Body: Inter.
+- Scripts: Noto Sans Devanagari, used for the ticker, the brand line and the script cloud.
 
-## Motifs
-- A single handloom border (`buti` diamond pattern) separates the hero from the index. It is drawn in inline SVG using the palette tokens, not a decorative tricolor.
-- A faint woven grid in the page background, two hairlines at 4px intervals with 2.8% ink opacity.
-- Framed photographs with a paper mat and a 8px indigo wash offset, like a contact sheet pasted into a folio.
-- Story pages open as a printed reading sheet with a drop cap, one column and a wide margin.
+## Shape language
+- Circles: logo mark, hero photo, sun disc, step numbers, card glyphs, script cloud, round controls.
+- Pills: buttons, chips, filter tags, reader tags.
+- Arches: the top tile.
+- Hard offset shadows (`0 5px 0` in ink or a deeper tone): buttons and cards. These replace soft blur shadows.
+
+## Sections
+1. Header: sticky, with a circle logo, four links and one action.
+2. Hero: headline and two actions, with a circular photo, a sun disc and orbiting place labels.
+3. Ticker: region names in Devanagari and regional scripts. It pauses on hover and focus.
+4. Regions: six tiles in a bento grid. Each opens a field note.
+5. Field notes: theme chips and a horizontal rail. Cards with photos or script glyphs.
+6. Languages: a script cloud on indigo.
+7. Contribute: three steps and a form. The form prepares a note locally and sends nothing.
 
 ## Rules held
-- No invented metrics, testimonials, logo walls or case-study counts.
-- No tracked-capital eyebrows, decorative status dots, or middle-dot meta strings.
-- No `transition: all`; only `color`, `background-color`, `border-color` transitions.
-- `overflow-x: clip` on `html` and `body`; `:focus-visible` on every interactive element.
-- All motion has a `prefers-reduced-motion` fallback; all content is present with scripting off.
+- No invented metrics, testimonials, or logo walls.
+- No eyebrow labels above headings. No decorative status dots. No arrow characters in labels (inline SVG instead).
+- No `transition: all`. Transitions are limited to colour, transform and box-shadow.
+- `overflow-x: clip` on `html` and `body`. `:focus-visible` on every control.
+- Reduced motion turns off the ticker and the hover transforms.

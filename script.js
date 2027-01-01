@@ -61,28 +61,6 @@ const STORIES = {
   }
 };
 
-const filters = document.querySelectorAll(".filter");
-const stories = document.querySelectorAll(".story");
-const emptyState = document.getElementById("empty-state");
-
-for (const button of filters) {
-  button.addEventListener("click", () => {
-    const region = button.dataset.region;
-    for (const f of filters) {
-      const active = f === button;
-      f.classList.toggle("is-active", active);
-      f.setAttribute("aria-pressed", String(active));
-    }
-    let visible = 0;
-    for (const story of stories) {
-      const show = region === "all" || story.dataset.region === region;
-      story.hidden = !show;
-      if (show) visible += 1;
-    }
-    emptyState.hidden = visible > 0;
-  });
-}
-
 const reader = document.getElementById("reader");
 const readerPlace = document.getElementById("reader-place");
 const readerTitle = document.getElementById("reader-title");
@@ -102,11 +80,8 @@ function openStory(id) {
     p.textContent = paragraph;
     readerText.append(p);
   }
-  if (typeof reader.showModal === "function") {
-    reader.showModal();
-  } else {
-    reader.setAttribute("open", "");
-  }
+  if (typeof reader.showModal === "function") reader.showModal();
+  else reader.setAttribute("open", "");
   readerClose.focus();
 }
 
@@ -126,6 +101,39 @@ document.addEventListener("keydown", (event) => {
   if (event.key === "Escape" && reader.open) closeStory();
 });
 
+// Category filter for the story rail
+const chips = document.querySelectorAll(".chip");
+const cards = document.querySelectorAll(".card");
+const rail = document.getElementById("rail");
+const emptyState = document.getElementById("empty-state");
+
+for (const chip of chips) {
+  chip.addEventListener("click", () => {
+    const cat = chip.dataset.cat;
+    for (const c of chips) {
+      const active = c === chip;
+      c.classList.toggle("is-active", active);
+      c.setAttribute("aria-pressed", String(active));
+    }
+    let visible = 0;
+    for (const card of cards) {
+      const show = cat === "all" || card.dataset.cat === cat;
+      card.hidden = !show;
+      if (show) visible += 1;
+    }
+    emptyState.hidden = visible > 0;
+    rail.scrollTo({ left: 0, behavior: "smooth" });
+  });
+}
+
+// Rail arrows
+const prev = document.getElementById("rail-prev");
+const next = document.getElementById("rail-next");
+const step = () => Math.min(rail.clientWidth * 0.8, 520);
+prev.addEventListener("click", () => rail.scrollBy({ left: -step(), behavior: "smooth" }));
+next.addEventListener("click", () => rail.scrollBy({ left: step(), behavior: "smooth" }));
+
+// Contribute form: prepares a note locally, nothing is sent
 const form = document.getElementById("note-form");
 const formError = document.getElementById("form-error");
 const prepared = document.getElementById("prepared");
@@ -157,7 +165,6 @@ form.addEventListener("submit", (event) => {
   ].join("\n");
   prepared.hidden = false;
   copyStatus.textContent = "";
-  prepared.scrollIntoView({ behavior: "smooth", block: "nearest" });
 });
 
 copyBtn.addEventListener("click", async () => {

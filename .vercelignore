@@ -1,0 +1,9 @@
+.agent-library
+.git
+.github
+.vscode
+.hallmark
+scripts
+DESIGN.md
+node_modules
+*.log

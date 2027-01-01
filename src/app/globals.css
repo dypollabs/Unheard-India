@@ -1,0 +1,285 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  --bg: #FAF7F1;
+  --bg-elevated: #FFFDF9;
+  --bg-subtle: #F2ECE0;
+  --bg-muted: #E8DFCF;
+  --ink: #1B1917;
+  --ink-secondary: #4A433B;
+  --ink-muted: #63594F;
+  --rule: #D7CCB8;
+  --rule-strong: #9C8B71;
+
+  --saffron: #A5440F;
+  --saffron-soft: #F6E6D7;
+  --saffron-border: #C98253;
+  --india-green: #1E6045;
+  --india-green-soft: #E3EEE8;
+  --chakra-indigo: #1D3557;
+  --chakra-soft: #E6ECF3;
+
+  --status-unresolved: #9A2B2B;
+  --status-unresolved-soft: #F6E4E2;
+  --status-review: #7E530A;
+  --status-review-soft: #F6EED9;
+
+  --focus-ring: #1D3557;
+  --tricolour-thread: linear-gradient(
+    90deg,
+    rgba(184, 78, 20, 0.55) 0%,
+    rgba(184, 78, 20, 0.18) 28%,
+    rgba(250, 247, 241, 0.1) 50%,
+    rgba(30, 96, 69, 0.18) 72%,
+    rgba(30, 96, 69, 0.55) 100%
+  );
+  --shadow-card: 0 1px 2px rgba(27, 25, 23, 0.04), 0 8px 24px -16px rgba(27, 25, 23, 0.12);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #151311;
+  --bg-elevated: #1E1B18;
+  --bg-subtle: #26221E;
+  --bg-muted: #312C26;
+  --ink: #F2ECE1;
+  --ink-secondary: #CFC5B5;
+  --ink-muted: #A89C8B;
+  --rule: #3D362E;
+  --rule-strong: #6E6150;
+
+  --saffron: #E0864F;
+  --saffron-soft: #362318;
+  --saffron-border: #8A5332;
+  --india-green: #62B08D;
+  --india-green-soft: #182C23;
+  --chakra-indigo: #8FB0D9;
+  --chakra-soft: #1B2636;
+
+  --status-unresolved: #E28078;
+  --status-unresolved-soft: #341D1B;
+  --status-review: #DFB35B;
+  --status-review-soft: #322713;
+
+  --focus-ring: #E0864F;
+  --tricolour-thread: linear-gradient(
+    90deg,
+    rgba(224, 134, 79, 0.55) 0%,
+    rgba(224, 134, 79, 0.18) 28%,
+    rgba(21, 19, 17, 0.1) 50%,
+    rgba(98, 176, 141, 0.18) 72%,
+    rgba(98, 176, 141, 0.55) 100%
+  );
+  --shadow-card: none;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-elevated: var(--bg-elevated);
+  --color-bg-subtle: var(--bg-subtle);
+  --color-bg-muted: var(--bg-muted);
+  --color-ink: var(--ink);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-ink-muted: var(--ink-muted);
+  --color-rule: var(--rule);
+  --color-rule-strong: var(--rule-strong);
+  --color-saffron: var(--saffron);
+  --color-saffron-soft: var(--saffron-soft);
+  --color-saffron-border: var(--saffron-border);
+  --color-india-green: var(--india-green);
+  --color-india-green-soft: var(--india-green-soft);
+  --color-chakra-indigo: var(--chakra-indigo);
+  --color-chakra-soft: var(--chakra-soft);
+  --color-status-unresolved: var(--status-unresolved);
+  --color-status-unresolved-soft: var(--status-unresolved-soft);
+  --color-status-review: var(--status-review);
+  --color-status-review-soft: var(--status-review-soft);
+
+  --font-display: var(--font-newsreader), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-jakarta), var(--font-devanagari), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html,
+  body {
+    overflow-x: clip;
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    scroll-padding-top: 5.5rem;
+    scrollbar-color: var(--rule-strong) var(--bg);
+  }
+
+  ::selection {
+    background-color: var(--saffron-soft);
+    color: var(--ink);
+  }
+
+  input,
+  textarea,
+  select {
+    caret-color: var(--saffron);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+    overflow-wrap: break-word;
+    min-width: 0;
+  }
+
+  a[href],
+  button,
+  summary,
+  select,
+  label[for],
+  input[type="checkbox"],
+  input[type="radio"],
+  [role="button"],
+  [role="tab"],
+  [role="switch"] {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  input:disabled,
+  select:disabled,
+  textarea:disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+
+  dialog:modal {
+    overscroll-behavior: contain;
+  }
+
+  dialog::backdrop {
+    background: rgba(27, 25, 23, 0.56);
+    overflow: hidden;
+    overscroll-behavior: contain;
+  }
+}
+
+/* Restrained Indian tricolour accent thread */
+.tricolour-thread {
+  height: 2px;
+  width: 100%;
+  background: var(--tricolour-thread);
+}
+
+/* Subtle stepwell/jali-inspired architectural divider rule */
+.jali-rule {
+  height: 1px;
+  background-image: linear-gradient(
+    to right,
+    var(--rule-strong) 0%,
+    var(--rule-strong) 60%,
+    transparent 60%,
+    transparent 100%
+  );
+  background-size: 10px 1px;
+  background-repeat: repeat-x;
+}
+
+/* Subtle archival editorial paper vignette without noisy dot grids */
+.archival-surface {
+  background-color: var(--bg-subtle);
+  background-image: radial-gradient(
+    ellipse 80% 50% at 50% 0%,
+    rgba(165, 68, 15, 0.035),
+    transparent 70%
+  );
+}
+
+[data-theme="dark"] .archival-surface {
+  background-image: radial-gradient(
+    ellipse 80% 50% at 50% 0%,
+    rgba(224, 134, 79, 0.05),
+    transparent 70%
+  );
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.site-header {
+  background-color: var(--bg-elevated);
+  border-bottom: 1px solid var(--rule);
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .site-header {
+    transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .site-header[data-hidden="true"] {
+    transform: translateY(-100%);
+  }
+  .fade-enter {
+    animation: editorial-fade 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+@keyframes editorial-fade {
+  from {
+    opacity: 0.72;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100;
+  padding: 0.6rem 1rem;
+  border-radius: 0.25rem;
+  background-color: var(--ink);
+  color: var(--bg);
+  font-weight: 600;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+/* Range slider styling for dual-handle India map timeline */
+.dual-range-input {
+  pointer-events: none;
+  appearance: none;
+  background: transparent;
+}
+.dual-range-input::-webkit-slider-thumb {
+  pointer-events: auto;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: var(--bg-elevated);
+  border: 2px solid var(--saffron);
+  cursor: pointer;
+}
+.dual-range-input::-moz-range-thumb {
+  pointer-events: auto;
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: var(--bg-elevated);
+  border: 2px solid var(--saffron);
+  cursor: pointer;
+}

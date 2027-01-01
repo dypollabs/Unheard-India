@@ -1,0 +1,337 @@
+import Image from 'next/image';
+import Link from 'next/link';
+import { getRequestLocale } from '@/lib/server-locale';
+import { DICTIONARY } from '@/lib/i18n';
+import {
+  getPublicStatistics,
+  listCategories,
+  listPublishedCases,
+} from '@/server/dal';
+import { getIndiaStatesMeta } from '@/server/states';
+import { STATUS_LABELS, formatCaseIdDisplay, formatDateShort, t } from '@/lib/format';
+import { HeroShowcase } from '@/components/HeroShowcase';
+import { CaseCard } from '@/components/CaseCard';
+
+export default async function HomePage() {
+  const [locale, cases, categories, states, stats] = await Promise.all([
+    getRequestLocale(),
+    listPublishedCases(),
+    listCategories(),
+    getIndiaStatesMeta(),
+    getPublicStatistics(),
+  ]);
+  const dict = DICTIONARY[locale];
+
+  const featured = cases
+    .filter((c) => c.featuredRank !== null)
+    .sort((a, b) => (a.featuredRank ?? 99) - (b.featuredRank ?? 99));
+  const mainFeatured = featured[0] ?? cases[0];
+  const secondaryFeatured = (featured.length > 1 ? featured.slice(1, 3) : cases.slice(1, 3));
+
+  const recentlyUpdated = [...cases]
+    .sort((a, b) => b.lastUpdatedAt.localeCompare(a.lastUpdatedAt))
+    .slice(0, 3);
+
+  const previewCases = [...cases]
+    .sort((a, b) => b.yearStarted - a.yearStarted)
+    .slice(0, 4);
+
+  const nationalEvents = cases
+    .flatMap((c) =>
+      c.timeline.map((ev) => ({
+        caseId: c.caseId,
+        caseTitle: t(c.title, locale),
+        eventId: ev.id,
+        year: ev.year ?? c.yearStarted,
+        displayDate: ev.displayDate,
+        title: t(ev.title, locale),
+      })),
+    )
+    .sort((a, b) => a.year - b.year)
+    .slice(0, 6);
+
+  const statusEntries = Object.entries(stats.byStatus);
+  const maxStatusCount = Math.max(1, ...statusEntries.map(([, count]) => count));
+
+  const activeStateLinks = states.filter((s) =>
+    cases.some((c) => c.locations.some((l) => l.stateSlug === s.slug)),
+  );
+
+  return (
+    <div className="fade-enter">
+      {/* 1. Hero */}
+      <HeroShowcase featuredCases={featured.length > 0 ? featured : cases.slice(0, 3)} locale={locale} dict={dict} />
+
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10 space-y-20 py-14 sm:py-20">
+        {/* 2. Featured Cases (1 main + 2 secondary, text off imagery) */}
+        <section aria-labelledby="featured-heading" className="space-y-8">
+          <div className="flex flex-wrap items-end justify-between gap-4 border-b border-rule pb-4">
+            <h2 id="featured-heading" className="font-display text-3xl sm:text-4xl font-semibold text-ink tracking-[-0.015em]">
+              {dict.sections.featuredCases}
+            </h2>
+            <Link href="/archive" className="text-sm font-medium text-saffron hover:underline underline-offset-4">
+              {dict.sections.exploreCompleteArchive}
+            </Link>
+          </div>
+
+          {mainFeatured ? (
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+              <div className="lg:col-span-7">
+                <CaseCard record={mainFeatured} locale={locale} variant="featured-main" />
+              </div>
+              <div className="lg:col-span-5 grid grid-cols-1 gap-6">
+                {secondaryFeatured.map((c) => (
+                  <CaseCard key={c.caseId} record={c} locale={locale} variant="featured-secondary" />
+                ))}
+              </div>
+            </div>
+          ) : (
+            <div className="p-10 bg-bg-elevated border border-rule rounded-sm text-center space-y-2">
+              <p className="font-display text-2xl text-ink">No published records loaded yet.</p>
+              <p className="text-sm text-ink-secondary">
+                Connect Neon PostgreSQL and publish verified records from <Link href="/rstmc" className="text-saffron underline">/rstmc</Link>.
+              </p>
+            </div>
+          )}
+        </section>
+
+        {/* 3. Browse by Category and State */}
+        <section aria-labelledby="browse-cat-heading" className="space-y-8">
+          <div className="flex flex-wrap items-end justify-between gap-4 border-b border-rule pb-4">
+            <h2 id="browse-cat-heading" className="font-display text-3xl sm:text-4xl font-semibold text-ink tracking-[-0.015em]">
+              {dict.sections.browseCategoryState}
+            </h2>
+            <Link href="/states" className="text-sm font-medium text-chakra-indigo hover:underline underline-offset-4">
+              {dict.sections.statesQuickLink}
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {categories.map((cat) => {
+              const accentClass =
+                cat.accentToken === 'green'
+                  ? 'border-t-india-green'
+                  : cat.accentToken === 'indigo'
+                    ? 'border-t-chakra-indigo'
+                    : 'border-t-saffron';
+              return (
+                <Link
+                  key={cat.slug}
+                  href={`/category/${cat.slug}`}
+                  className={`group bg-bg-elevated border border-rule border-t-[3px] ${accentClass} rounded-sm overflow-hidden flex flex-col hover:bg-bg-subtle/60 transition-colors`}
+                >
+                  <div className="aspect-[4/3] w-full bg-bg-subtle overflow-hidden">
+                    <Image
+                      src={cat.imagePath}
+                      alt={`${t(cat.name, locale)} editorial archival illustration`}
+                      width={1152}
+                      height={864}
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                  <div className="p-5 flex-1 flex flex-col gap-2">
+                    <div className="flex items-baseline justify-between gap-2">
+                      <h3 className="font-display text-xl font-semibold text-ink group-hover:text-saffron">
+                        {t(cat.name, locale)}
+                      </h3>
+                      <span className="font-mono text-xs text-ink-muted tabular-nums">
+                        {cat.caseCount}
+                      </span>
+                    </div>
+                    <p className="text-sm text-ink-secondary leading-relaxed">
+                      {t(cat.description, locale)}
+                    </p>
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
+
+          <div className="bg-bg-subtle border border-rule rounded-sm p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div className="space-y-1">
+              <h3 className="font-sans text-sm font-semibold text-ink">Explore by State / UT</h3>
+              <div className="flex flex-wrap gap-2 pt-1">
+                {activeStateLinks.map((st) => (
+                  <Link
+                    key={st.slug}
+                    href={`/state/${st.slug}`}
+                    className="px-3 py-1.5 text-xs bg-bg-elevated border border-rule-strong rounded-sm text-ink hover:border-saffron hover:text-saffron min-h-[36px] inline-flex items-center"
+                  >
+                    {st.name}
+                  </Link>
+                ))}
+                <Link
+                  href="/states"
+                  className="px-3 py-1.5 text-xs bg-ink text-bg rounded-sm hover:bg-saffron min-h-[36px] inline-flex items-center"
+                >
+                  All 36 States &amp; UTs
+                </Link>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 4. Recently Updated Cases (3-column grid) */}
+        <section aria-labelledby="recent-heading" className="space-y-8">
+          <div className="flex flex-wrap items-end justify-between gap-4 border-b border-rule pb-4">
+            <h2 id="recent-heading" className="font-display text-3xl sm:text-4xl font-semibold text-ink tracking-[-0.015em]">
+              {dict.sections.recentlyUpdated}
+            </h2>
+            <span className="text-xs font-mono text-ink-muted">
+              {dict.sections.asOfLabel} {formatDateShort(stats.asOf, locale)}
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {recentlyUpdated.map((c) => (
+              <div key={c.caseId} className="space-y-2">
+                <CaseCard record={c} locale={locale} />
+                <p className="text-xs text-ink-muted px-1">
+                  <strong className="text-ink-secondary">Update note:</strong> {t(c.lastUpdateContext, locale)}
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* 5. Timeline Showcase */}
+        <section aria-labelledby="showcase-timeline-heading" className="archival-surface border border-rule rounded-sm p-6 sm:p-10 space-y-6">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div className="space-y-2 max-w-2xl">
+              <h2 id="showcase-timeline-heading" className="font-display text-3xl font-semibold text-ink">
+                {dict.sections.timelineShowcase}
+              </h2>
+              <p className="text-sm sm:text-base text-ink-secondary leading-relaxed">
+                Parallel inquiries, laboratory branches, and contested court filings never collapse into one flat line. Open any case in Immersive Mode to inspect its branching chronology from base to present.
+              </p>
+            </div>
+            <Link
+              href="/timeline"
+              className="px-5 h-12 inline-flex items-center rounded-sm bg-ink text-bg text-sm font-medium hover:bg-saffron transition-colors whitespace-nowrap"
+            >
+              {dict.sections.openFullTimeline}
+            </Link>
+          </div>
+        </section>
+
+        {/* 6. Complete Archive Preview & Grounded Statistics */}
+        <section aria-labelledby="archive-preview-heading" className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <div className="lg:col-span-7 space-y-4">
+            <div className="flex flex-wrap items-end justify-between gap-4 border-b border-rule pb-3">
+              <h2 id="archive-preview-heading" className="font-display text-3xl font-semibold text-ink">
+                {dict.sections.archivePreview}
+              </h2>
+              <Link href="/archive" className="text-sm font-medium text-saffron hover:underline underline-offset-4">
+                {dict.sections.exploreCompleteArchive}
+              </Link>
+            </div>
+            <div>
+              {previewCases.map((c) => (
+                <CaseCard key={c.caseId} record={c} locale={locale} variant="compact" />
+              ))}
+            </div>
+          </div>
+
+          <aside className="lg:col-span-5 bg-bg-elevated border border-rule rounded-sm p-6 space-y-5">
+            <div className="space-y-1">
+              <h3 className="font-display text-2xl font-semibold text-ink">{dict.sections.archiveFigures}</h3>
+              <p className="text-xs text-ink-muted">
+                {stats.isDemoData
+                  ? 'Derived strictly from loaded illustrative demonstration fixtures.'
+                  : 'Derived from published archive records.'}{' '}
+                {dict.sections.asOfLabel} <span className="font-mono">{formatDateShort(stats.asOf, locale)}</span>.
+              </p>
+            </div>
+
+            <dl className="grid grid-cols-2 gap-4 py-4 border-y border-rule">
+              <div>
+                <dt className="text-xs text-ink-muted">Loaded records</dt>
+                <dd className="font-display text-3xl font-semibold text-ink tabular-nums">{stats.totalCases}</dd>
+              </div>
+              <div>
+                <dt className="text-xs text-ink-muted">States with entries</dt>
+                <dd className="font-display text-3xl font-semibold text-ink tabular-nums">{stats.statesCoveredCount}</dd>
+              </div>
+              <div>
+                <dt className="text-xs text-ink-muted">Categories</dt>
+                <dd className="font-display text-3xl font-semibold text-ink tabular-nums">{stats.totalCategories}</dd>
+              </div>
+              <div>
+                <dt className="text-xs text-ink-muted">Document links</dt>
+                <dd className="font-display text-3xl font-semibold text-ink tabular-nums">{stats.totalDocuments}</dd>
+              </div>
+            </dl>
+
+            <div className="space-y-2.5">
+              <h4 className="text-xs font-semibold text-ink-secondary">Records by current status</h4>
+              <ul className="space-y-2">
+                {statusEntries.map(([stKey, count]) => {
+                  const pct = Math.round((count / maxStatusCount) * 100);
+                  const statusLabel = STATUS_LABELS[stKey as keyof typeof STATUS_LABELS];
+                  return (
+                    <li key={stKey} className="space-y-1">
+                      <div className="flex justify-between text-xs text-ink-secondary">
+                        <span>{statusLabel ? t(statusLabel, locale) : stKey}</span>
+                        <span className="font-mono tabular-nums">{count}</span>
+                      </div>
+                      <div className="h-2 w-full bg-bg-subtle rounded-sm overflow-hidden">
+                        <div
+                          className="h-full bg-chakra-indigo rounded-sm"
+                          style={{ width: `${pct}%` }}
+                        />
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+
+            <div className="pt-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <Link href="/insights" className="text-chakra-indigo font-medium hover:underline">
+                Open Insights Dashboard
+              </Link>
+              <Link href="/methodology" className="text-ink-muted hover:text-ink underline underline-offset-2">
+                {dict.sections.methodologyLink}
+              </Link>
+            </div>
+          </aside>
+        </section>
+
+        {/* 7. National Timeline near bottom, directly above footer */}
+        <section aria-labelledby="national-timeline-heading" className="pt-8 border-t border-rule space-y-6">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <h2 id="national-timeline-heading" className="font-display text-3xl font-semibold text-ink">
+              {dict.sections.nationalTimeline}
+            </h2>
+            <Link href="/timeline" className="text-sm font-medium text-saffron hover:underline underline-offset-4">
+              {dict.sections.openFullTimeline}
+            </Link>
+          </div>
+
+          <div className="overflow-x-auto pb-4">
+            <ol className="relative flex gap-6 min-w-[760px] pt-6">
+              <div className="absolute left-0 right-0 top-[31px] h-[2px] bg-rule-strong" aria-hidden="true" />
+              {nationalEvents.map((ev) => (
+                <li key={ev.eventId} className="relative flex-1 min-w-[160px] pt-6">
+                  <span
+                    className="w-3.5 h-3.5 rounded-full bg-bg-elevated border-2 border-saffron block absolute top-[2px] left-0"
+                    aria-hidden="true"
+                  />
+                  <div className="font-mono text-xs text-saffron font-medium tabular-nums">{ev.displayDate}</div>
+                  <Link
+                    href={`/case/${ev.caseId}#${ev.eventId}`}
+                    className="font-display text-base font-medium text-ink hover:text-saffron block mt-1 leading-snug"
+                  >
+                    {ev.title}
+                  </Link>
+                  <div className="font-mono text-[11px] text-ink-muted mt-1">{formatCaseIdDisplay(ev.caseId)}</div>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+      </div>
+    </div>
+  );
+}

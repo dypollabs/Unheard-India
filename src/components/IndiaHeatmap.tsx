@@ -118,7 +118,7 @@ export function IndiaHeatmap({ geo, cases, formula }: IndiaHeatmapProps) {
                 onClick={() => setLayer(key)}
                 className={`px-3.5 h-11 text-sm rounded-full border transition-colors ${
                   active
-                    ? 'bg-ink text-bg border-ink font-medium'
+                    ? 'bg-[#0F1E3D] text-[#FBBF24] border-[#0F1E3D] font-bold'
                     : 'bg-bg-elevated text-ink-secondary border-rule-strong hover:bg-bg-subtle hover:text-ink'
                 }`}
               >

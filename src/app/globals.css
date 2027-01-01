@@ -2,86 +2,110 @@
 
 :root {
   color-scheme: light;
-  --bg: #FFF9F2;
-  --bg-elevated: #FFFFFF;
-  --bg-subtle: #FFF0DE;
-  --bg-muted: #FFE2C2;
-  --ink: #181226;
-  --ink-secondary: #3E3552;
-  --ink-muted: #5E5470;
-  --rule: #F0D9C4;
-  --rule-strong: #D9A77E;
+  /* Khadi cotton paper + heritage Ajrakh, terracotta, marigold, peacock, kumkum pigments */
+  --bg: #FBF4E8;
+  --bg-elevated: #FFFBF3;
+  --bg-subtle: #F3E5D0;
+  --bg-muted: #E9D3B4;
+  --ink: #1B1424;
+  --ink-secondary: #473645;
+  --ink-muted: #5E4B57;
+  --rule: #E2CCA9;
+  --rule-strong: #B68F62;
 
-  --saffron: #B43C0A;
-  --saffron-vivid: #EA580C;
-  --saffron-soft: #FFEDD5;
-  --saffron-border: #F97316;
-  --india-green: #065F46;
-  --india-green-vivid: #059669;
-  --india-green-soft: #D1FAE5;
-  --chakra-indigo: #1E3A8A;
-  --chakra-vivid: #2563EB;
-  --chakra-soft: #DBEAFE;
+  --saffron: #B33214;
+  --saffron-vivid: #C83E17;
+  --saffron-soft: #FCE5D8;
+  --saffron-border: #D9643A;
+  --marigold: #F59E0B;
+  --marigold-deep: #9A4A00;
+  --marigold-soft: #FEF3C7;
+  --india-green: #0A5E5A;
+  --india-green-vivid: #0D7A72;
+  --india-green-soft: #D6F0EC;
+  --chakra-indigo: #0F1E3D;
+  --chakra-vivid: #1D4ED8;
+  --chakra-soft: #DCE6F7;
+  --kumkum: #6B172B;
+  --kumkum-soft: #F9D5DE;
 
-  --status-unresolved: #9F1239;
-  --status-unresolved-soft: #FFE4E6;
+  /* Full-bleed heritage chapter bands */
+  --band-indigo: #0F1E3D;
+  --band-teal: #094340;
+  --band-kumkum: #6B172B;
+  --band-marigold: #F9E5C9;
+  --band-footer: #0B1324;
+
+  --status-unresolved: #941B3E;
+  --status-unresolved-soft: #FDE4EC;
   --status-review: #854D0E;
   --status-review-soft: #FEF3C7;
 
-  --focus-ring: #2563EB;
+  --focus-ring: #0F1E3D;
   --tricolour-thread: linear-gradient(
     90deg,
     #EA580C 0%,
-    #FB923C 28%,
-    #FFF9F2 48%,
-    #2563EB 52%,
-    #059669 76%,
-    #047857 100%
+    #F59E0B 26%,
+    #FBF4E8 48%,
+    #1D4ED8 52%,
+    #0D7A72 78%,
+    #0A5E5A 100%
   );
-  --shadow-card: 0 4px 16px -4px rgba(24, 18, 38, 0.08), 0 14px 32px -16px rgba(194, 65, 12, 0.16);
-  --shadow-card-hover: 0 10px 26px -6px rgba(24, 18, 38, 0.12), 0 18px 40px -14px rgba(194, 65, 12, 0.22);
+  --shadow-card: 0 12px 28px -18px rgba(15, 30, 61, 0.25);
+  --shadow-card-hover: 0 20px 36px -18px rgba(107, 23, 43, 0.28);
 }
 
 [data-theme="dark"] {
   color-scheme: dark;
-  --bg: #120E1A;
-  --bg-elevated: #1C1726;
-  --bg-subtle: #261F33;
-  --bg-muted: #332944;
-  --ink: #FFF8F0;
-  --ink-secondary: #DFD5EB;
-  --ink-muted: #B5A6C7;
-  --rule: #3B304D;
-  --rule-strong: #6D5B85;
+  --bg: #0B1324;
+  --bg-elevated: #13203B;
+  --bg-subtle: #1A2B4D;
+  --bg-muted: #24385F;
+  --ink: #FBF4E8;
+  --ink-secondary: #D6DCEB;
+  --ink-muted: #A9B5CE;
+  --rule: #2A3F69;
+  --rule-strong: #536C9E;
 
-  --saffron: #FDBA74;
+  --saffron: #FDBA8C;
   --saffron-vivid: #FB923C;
-  --saffron-soft: #3B1E12;
+  --saffron-soft: #3B2016;
   --saffron-border: #EA580C;
-  --india-green: #6EE7B7;
-  --india-green-vivid: #34D399;
-  --india-green-soft: #103226;
+  --marigold: #FBBF24;
+  --marigold-deep: #FCD34D;
+  --marigold-soft: #3A2C0F;
+  --india-green: #5EEAD4;
+  --india-green-vivid: #2DD4BF;
+  --india-green-soft: #113533;
   --chakra-indigo: #BFDBFE;
   --chakra-vivid: #60A5FA;
-  --chakra-soft: #1A2B4D;
+  --chakra-soft: #1B2E52;
+  --kumkum: #F9A8B8;
+  --kumkum-soft: #3D1422;
+
+  --band-indigo: #091020;
+  --band-teal: #07302E;
+  --band-kumkum: #4E1120;
+  --band-marigold: #15223D;
+  --band-footer: #070D19;
 
   --status-unresolved: #FDA4AF;
   --status-unresolved-soft: #3D1522;
   --status-review: #FDE68A;
   --status-review-soft: #3A2B0D;
 
-  --focus-ring: #FB923C;
+  --focus-ring: #FBBF24;
   --tricolour-thread: linear-gradient(
     90deg,
     #FB923C 0%,
-    #F97316 28%,
-    #1C1726 48%,
+    #FBBF24 26%,
+    #0B1324 48%,
     #60A5FA 52%,
-    #34D399 76%,
+    #2DD4BF 78%,
     #10B981 100%
   );
-  --shadow-card: 0 8px 24px -8px rgba(0, 0, 0, 0.45);
-  --shadow-card-hover: 0 14px 34px -8px rgba(0, 0, 0, 0.6);
+  --shadow-card: 0 12px 28px -18px rgba(0, 0, 0, 0.65);
+  --shadow-card-hover: 0 20px 38px -18px rgba(0, 0, 0, 0.8);
 }
 
 @theme inline {
@@ -98,18 +122,23 @@
   --color-saffron-vivid: var(--saffron-vivid);
   --color-saffron-soft: var(--saffron-soft);
   --color-saffron-border: var(--saffron-border);
+  --color-marigold: var(--marigold);
+  --color-marigold-deep: var(--marigold-deep);
+  --color-marigold-soft: var(--marigold-soft);
   --color-india-green: var(--india-green);
   --color-india-green-vivid: var(--india-green-vivid);
   --color-india-green-soft: var(--india-green-soft);
   --color-chakra-indigo: var(--chakra-indigo);
   --color-chakra-vivid: var(--chakra-vivid);
   --color-chakra-soft: var(--chakra-soft);
+  --color-kumkum: var(--kumkum);
+  --color-kumkum-soft: var(--kumkum-soft);
   --color-status-unresolved: var(--status-unresolved);
   --color-status-unresolved-soft: var(--status-unresolved-soft);
   --color-status-review: var(--status-review);
   --color-status-review-soft: var(--status-review-soft);
 
-  --font-display: var(--font-newsreader), Georgia, "Times New Roman", serif;
+  --font-display: var(--font-eczar), var(--font-devanagari), Georgia, serif;
   --font-sans: var(--font-jakarta), var(--font-devanagari), system-ui, -apple-system, sans-serif;
   --font-mono: var(--font-plex-mono), ui-monospace, SFMono-Regular, monospace;
 }
@@ -126,14 +155,14 @@
   }
 
   ::selection {
-    background-color: var(--saffron-soft);
-    color: var(--ink);
+    background-color: var(--marigold-soft);
+    color: #1B1424;
   }
 
   input,
   textarea,
   select {
-    caret-color: var(--saffron);
+    caret-color: var(--saffron-vivid);
   }
 
   h1,
@@ -176,51 +205,55 @@
   }
 
   dialog::backdrop {
-    background: rgba(27, 25, 23, 0.56);
+    background: rgba(11, 19, 36, 0.65);
     overflow: hidden;
     overscroll-behavior: contain;
   }
 }
 
-/* Vibrant Indian tricolour accent thread */
+/* Crisp heritage tricolour thread crowning the masthead */
 .tricolour-thread {
-  height: 3px;
+  height: 4px;
   width: 100%;
   background: var(--tricolour-thread);
 }
 
-/* Subtle stepwell/jali-inspired architectural divider rule */
+/* Authentic sculptural Mughal / Rajasthani dome arch framing for photography */
+.mehrab-arch {
+  border-radius: 999px 999px 18px 18px;
+}
+
+.arch-ring {
+  border-radius: 999px 999px 26px 26px;
+}
+
+/* Jali geometric stone perforation rule */
 .jali-rule {
-  height: 2px;
-  background-image: radial-gradient(circle, var(--rule-strong) 1px, transparent 1.2px);
-  background-size: 10px 2px;
+  height: 6px;
+  background-image: radial-gradient(circle, var(--rule-strong) 1.5px, transparent 1.8px);
+  background-size: 14px 6px;
   background-repeat: repeat-x;
 }
 
-/* Vibrant Indian marigold, indigo, and emerald surface aura */
-.hero-aura {
-  background-image:
-    radial-gradient(ellipse 60% 55% at 0% 10%, rgba(234, 88, 12, 0.09), transparent 70%),
-    radial-gradient(ellipse 50% 50% at 88% 85%, rgba(5, 150, 105, 0.08), transparent 72%);
+/* Subtle Ajrakh hand-block textile motif on deep indigo chapters */
+.ajrakh-pattern {
+  background-color: var(--band-indigo);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cpath d='M32 6 L38 26 L58 32 L38 38 L32 58 L26 38 L6 32 L26 26 Z' fill='none' stroke='%23FBBF24' stroke-opacity='0.065' stroke-width='1'/%3E%3Ccircle cx='32' cy='32' r='3' fill='%23FBBF24' fill-opacity='0.06'/%3E%3C/svg%3E");
+  background-size: 64px 64px;
 }
 
-[data-theme="dark"] .hero-aura {
-  background-image:
-    radial-gradient(ellipse 60% 55% at 0% 10%, rgba(251, 146, 60, 0.14), transparent 70%),
-    radial-gradient(ellipse 50% 50% at 88% 85%, rgba(52, 211, 153, 0.1), transparent 72%);
+/* Subtle Peacock Teal jali screen */
+.teal-jali-pattern {
+  background-color: var(--band-teal);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='16' fill='none' stroke='%23FCD34D' stroke-opacity='0.08' stroke-width='1'/%3E%3Ccircle cx='24' cy='24' r='6' fill='none' stroke='%235EEAD4' stroke-opacity='0.09' stroke-width='1'/%3E%3C/svg%3E");
+  background-size: 48px 48px;
 }
 
-.archival-surface {
-  background-color: var(--bg-subtle);
-  background-image:
-    radial-gradient(ellipse 75% 65% at 10% 0%, rgba(234, 88, 12, 0.1), transparent 65%),
-    radial-gradient(ellipse 65% 65% at 95% 100%, rgba(37, 99, 235, 0.09), transparent 65%);
-}
-
-[data-theme="dark"] .archival-surface {
-  background-image:
-    radial-gradient(ellipse 75% 65% at 10% 0%, rgba(251, 146, 60, 0.14), transparent 65%),
-    radial-gradient(ellipse 65% 65% at 95% 100%, rgba(96, 165, 250, 0.11), transparent 65%);
+/* Subtle Jaipur Kumkum sandstone pattern */
+.kumkum-pattern {
+  background-color: var(--band-kumkum);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cpath d='M28 4 L52 28 L28 52 L4 28 Z' fill='none' stroke='%23FCD34D' stroke-opacity='0.075' stroke-width='1'/%3E%3C/svg%3E");
+  background-size: 56px 56px;
 }
 
 .tabular-nums {
@@ -228,8 +261,7 @@
 }
 
 .site-header {
-  background-color: color-mix(in srgb, var(--bg-elevated) 94%, transparent);
-  backdrop-filter: blur(12px);
+  background-color: var(--bg-elevated);
   border-bottom: 1px solid var(--rule);
   transform: translateY(0);
 }
@@ -242,14 +274,61 @@
     transform: translateY(-100%);
   }
   .fade-enter {
-    animation: editorial-fade 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: editorial-fade 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  /* Scroll-driven Ashoka dial rotation (zero idle infinite loop) */
+  @supports (animation-timeline: scroll()) {
+    .chakra-scroll-dial {
+      animation: dial-turn linear both;
+      animation-timeline: scroll();
+    }
+    .chapter-lift {
+      animation: chapter-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 28%;
+    }
+    .branch-draw {
+      stroke-dasharray: 520;
+      animation: branch-trace linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 45%;
+    }
+  }
+}
+
+@keyframes dial-turn {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(120deg);
+  }
+}
+
+@keyframes chapter-rise {
+  from {
+    transform: translateY(20px);
+    opacity: 0.72;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes branch-trace {
+  from {
+    stroke-dashoffset: 380;
+  }
+  to {
+    stroke-dashoffset: 0;
   }
 }
 
 @keyframes editorial-fade {
   from {
-    opacity: 0.72;
-    transform: translateY(6px);
+    opacity: 0.8;
+    transform: translateY(8px);
   }
   to {
     opacity: 1;
@@ -288,7 +367,7 @@
   border-radius: 9999px;
   background: var(--saffron-vivid);
   border: 3px solid var(--bg-elevated);
-  box-shadow: 0 2px 8px rgba(194, 65, 12, 0.35);
+  box-shadow: 0 2px 8px rgba(184, 50, 20, 0.4);
   cursor: pointer;
 }
 .dual-range-input::-moz-range-thumb {
@@ -298,6 +377,6 @@
   border-radius: 9999px;
   background: var(--saffron-vivid);
   border: 3px solid var(--bg-elevated);
-  box-shadow: 0 2px 8px rgba(194, 65, 12, 0.35);
+  box-shadow: 0 2px 8px rgba(184, 50, 20, 0.4);
   cursor: pointer;
 }

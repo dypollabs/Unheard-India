@@ -6,6 +6,7 @@ import { usePathname, useRouter } from 'next/navigation';
 import { ChevronDown, Menu, Search, X } from 'lucide-react';
 import type { UiDictionary } from '@/lib/i18n';
 import type { Locale } from '@/lib/types';
+import { BrandMedallionMark } from './IndianIcons';
 
 interface SiteHeaderProps {
   locale: Locale;
@@ -22,7 +23,6 @@ export function SiteHeader({ locale, dict }: SiteHeaderProps) {
   const [query, setQuery] = useState('');
   const lastYRef = useRef(0);
 
-  // Hide solid navbar on scroll down, reveal on scroll up (Section 5.1).
   useEffect(() => {
     const onScroll = () => {
       const y = window.scrollY;
@@ -89,33 +89,27 @@ export function SiteHeader({ locale, dict }: SiteHeaderProps) {
       data-hidden={hidden && !menuOpen ? 'true' : 'false'}
     >
       <div className="tricolour-thread" aria-hidden="true" />
-      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10 h-16 flex items-center justify-between gap-4">
-        <div className="flex items-center gap-6 min-w-0 shrink-0">
+      <div className="mx-auto max-w-[1440px] px-3 sm:px-6 lg:px-10 h-[70px] sm:h-[72px] flex items-center justify-between gap-2 sm:gap-4">
+        <div className="flex items-center gap-4 lg:gap-7 min-w-0 shrink">
           <Link
             href="/"
-            className="flex items-center gap-2.5 whitespace-nowrap group min-h-[44px]"
+            className="flex items-center gap-2 sm:gap-3 whitespace-nowrap group min-h-[44px] min-w-0"
             aria-label={dict.brandName}
           >
-            {/* Circular placeholder medallion with tricolour diagonal strokes until official logo is supplied */}
-            <span className="w-9 h-9 rounded-full bg-saffron-soft border border-saffron-border/50 inline-flex items-center justify-center shrink-0 transition-transform group-hover:rotate-6">
-              <svg
-                width="18"
-                height="18"
-                viewBox="0 0 24 24"
-                fill="none"
-                aria-hidden="true"
-              >
-                <line x1="5" y1="19" x2="9" y2="5" stroke="var(--saffron-vivid)" strokeWidth="2.8" strokeLinecap="round" />
-                <line x1="11" y1="19" x2="15" y2="5" stroke="var(--chakra-indigo)" strokeWidth="2.8" strokeLinecap="round" />
-                <line x1="17" y1="19" x2="21" y2="5" stroke="var(--india-green-vivid)" strokeWidth="2.8" strokeLinecap="round" />
-              </svg>
+            <span className="transition-transform duration-300 group-hover:rotate-12 shrink-0">
+              <BrandMedallionMark className="w-9 h-9 sm:w-10 sm:h-10" />
             </span>
-            <span className="font-display text-lg sm:text-xl font-bold tracking-tight text-ink">
-              {dict.brandName}
+            <span className="flex flex-col leading-none min-w-0">
+              <span className="font-display text-lg sm:text-[1.45rem] font-bold tracking-[-0.02em] text-ink truncate">
+                {dict.brandName}
+              </span>
+              <span className="text-[11px] font-sans text-ink-muted hidden sm:block mt-0.5">
+                {locale === 'hi' ? 'जनहित खोजी अभिलेखागार' : 'Public-interest archive'}
+              </span>
             </span>
           </Link>
 
-          <nav aria-label="Primary" className="hidden lg:flex items-center gap-1.5">
+          <nav aria-label="Primary" className="hidden lg:flex items-center gap-1">
             {primaryLinks.map((item) => {
               const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
               return (
@@ -123,10 +117,10 @@ export function SiteHeader({ locale, dict }: SiteHeaderProps) {
                   key={item.href}
                   href={item.href}
                   aria-current={active ? 'page' : undefined}
-                  className={`px-4 py-2 text-sm whitespace-nowrap rounded-full transition-colors min-h-[40px] inline-flex items-center ${
+                  className={`px-3.5 py-2 text-sm whitespace-nowrap rounded-full transition-colors min-h-[40px] inline-flex items-center ${
                     active
-                      ? 'bg-saffron-soft text-saffron font-semibold border border-saffron-border/50'
-                      : 'text-ink-secondary hover:text-ink hover:bg-bg-subtle'
+                      ? 'bg-[#0F1E3D] text-[#FBF4E8] font-semibold'
+                      : 'text-ink-secondary hover:text-saffron hover:bg-bg-subtle'
                   }`}
                 >
                   {item.label}
@@ -140,7 +134,7 @@ export function SiteHeader({ locale, dict }: SiteHeaderProps) {
                 onClick={() => setIndexOpen((v) => !v)}
                 aria-expanded={indexOpen}
                 aria-controls="header-index-panel"
-                className="px-4 py-2 text-sm whitespace-nowrap text-ink-secondary hover:text-ink hover:bg-bg-subtle rounded-full min-h-[40px] inline-flex items-center gap-1 transition-colors"
+                className="px-3.5 py-2 text-sm whitespace-nowrap text-ink-secondary hover:text-saffron hover:bg-bg-subtle rounded-full min-h-[40px] inline-flex items-center gap-1 transition-colors"
               >
                 {dict.nav.more}
                 <ChevronDown className="w-4 h-4" aria-hidden="true" />
@@ -148,7 +142,7 @@ export function SiteHeader({ locale, dict }: SiteHeaderProps) {
               {indexOpen ? (
                 <div
                   id="header-index-panel"
-                  className="absolute left-0 top-full mt-2 w-60 bg-bg-elevated border border-rule p-2 shadow-[var(--shadow-card-hover)] rounded-2xl z-50"
+                  className="absolute left-0 top-full mt-2 w-60 bg-[#0F1E3D] text-[#FBF4E8] border border-[#FBBF24]/30 p-2.5 shadow-[var(--shadow-card-hover)] rounded-2xl z-50"
                 >
                   <ul className="space-y-0.5">
                     {expandedLinks.map((item) => (
@@ -156,7 +150,7 @@ export function SiteHeader({ locale, dict }: SiteHeaderProps) {
                         <Link
                           href={item.href}
                           onClick={() => setIndexOpen(false)}
-                          className="block px-3.5 py-2 text-sm text-ink-secondary hover:text-saffron hover:bg-saffron-soft/70 rounded-full transition-colors"
+                          className="block px-3.5 py-2 text-sm text-[#D6DCEB] hover:text-[#1B1424] hover:bg-[#FBBF24] rounded-full transition-colors font-medium"
                         >
                           {item.label}
                         </Link>
@@ -169,8 +163,8 @@ export function SiteHeader({ locale, dict }: SiteHeaderProps) {
           </nav>
         </div>
 
-        <div className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1 justify-end">
-          <form onSubmit={handleSearch} role="search" className="hidden md:flex items-center w-full max-w-sm">
+        <div className="flex items-center gap-2 sm:gap-3 min-w-0 shrink-0 lg:flex-1 justify-end">
+          <form onSubmit={handleSearch} role="search" className="hidden md:flex items-center w-full max-w-xs lg:max-w-sm">
             <label htmlFor="header-search-input" className="sr-only">
               {dict.nav.searchPlaceholder}
             </label>
@@ -182,7 +176,7 @@ export function SiteHeader({ locale, dict }: SiteHeaderProps) {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder={dict.nav.searchPlaceholder}
-                className="w-full h-11 pl-10 pr-4 text-sm bg-bg border border-rule-strong rounded-full text-ink placeholder:text-ink-muted focus:border-chakra-vivid transition-colors"
+                className="w-full h-11 pl-10 pr-4 text-sm bg-bg border border-rule-strong rounded-full text-ink placeholder:text-ink-muted focus:border-saffron-vivid transition-colors"
               />
             </div>
           </form>
@@ -195,13 +189,13 @@ export function SiteHeader({ locale, dict }: SiteHeaderProps) {
               role="switch"
               aria-checked={locale === 'hi'}
               aria-label={locale === 'en' ? 'Switch site language to Hindi' : 'Switch site language to English'}
-              className="relative inline-flex items-center w-[72px] h-11 px-1 rounded-full border border-saffron-border/70 bg-saffron-soft shrink-0 transition-colors"
+              className="relative inline-flex items-center w-[66px] sm:w-[74px] h-10 sm:h-11 px-1 rounded-full border border-[#0F1E3D]/30 bg-bg-subtle shrink-0 transition-colors"
             >
               <span
-                className={`inline-flex items-center justify-center w-8 h-8 rounded-full text-xs font-bold shadow-sm transition-transform ${
+                className={`inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-full text-xs font-bold transition-transform ${
                   locale === 'hi'
-                    ? 'translate-x-[30px] bg-saffron-vivid text-white'
-                    : 'translate-x-0 bg-chakra-indigo text-white'
+                    ? 'translate-x-[24px] sm:translate-x-[28px] bg-[#9E2F10] text-[#FFFFFF]'
+                    : 'translate-x-0 bg-[#0F1E3D] text-[#FBBF24]'
                 }`}
               >
                 {locale === 'hi' ? 'हिं' : 'En'}
@@ -215,16 +209,16 @@ export function SiteHeader({ locale, dict }: SiteHeaderProps) {
             aria-expanded={menuOpen}
             aria-controls="mobile-nav-drawer"
             aria-label={menuOpen ? dict.nav.closeMenu : dict.nav.menu}
-            className="lg:hidden inline-flex items-center gap-1.5 px-4 h-11 border border-rule-strong rounded-full text-sm font-medium text-ink bg-bg-subtle hover:bg-bg-muted shrink-0"
+            className="lg:hidden inline-flex items-center justify-center gap-1.5 w-10 h-10 sm:w-auto sm:px-4 sm:h-11 border border-[#0F1E3D]/30 rounded-full text-sm font-semibold text-ink bg-bg-subtle hover:bg-bg-muted shrink-0"
           >
             {menuOpen ? <X className="w-4 h-4" aria-hidden="true" /> : <Menu className="w-4 h-4" aria-hidden="true" />}
-            <span>{dict.nav.menu}</span>
+            <span className="hidden sm:inline">{dict.nav.menu}</span>
           </button>
         </div>
       </div>
 
       {menuOpen ? (
-        <div id="mobile-nav-drawer" className="lg:hidden border-t border-rule bg-bg-elevated px-4 py-5 space-y-5 shadow-[var(--shadow-card)]">
+        <div id="mobile-nav-drawer" className="lg:hidden border-t border-rule bg-bg-elevated px-4 py-5 space-y-5 shadow-[var(--shadow-card-hover)]">
           <form onSubmit={handleSearch} role="search" className="flex items-center gap-2">
             <label htmlFor="mobile-search-input" className="sr-only">
               {dict.nav.searchPlaceholder}
@@ -239,7 +233,7 @@ export function SiteHeader({ locale, dict }: SiteHeaderProps) {
             />
             <button
               type="submit"
-              className="h-11 px-5 bg-saffron-vivid text-white text-sm font-semibold rounded-full whitespace-nowrap shrink-0 hover:bg-saffron transition-colors"
+              className="h-11 px-5 bg-[#C83E17] text-[#FBF4E8] text-sm font-semibold rounded-full whitespace-nowrap shrink-0 hover:bg-saffron transition-colors"
             >
               {dict.nav.searchButton}
             </button>
@@ -251,7 +245,7 @@ export function SiteHeader({ locale, dict }: SiteHeaderProps) {
                 key={item.href}
                 href={item.href}
                 onClick={() => setMenuOpen(false)}
-                className="px-4 py-2.5 text-sm font-medium text-ink-secondary hover:text-saffron hover:bg-saffron-soft/70 rounded-full min-h-[44px] flex items-center transition-colors"
+                className="px-4 py-2.5 text-sm font-medium text-ink-secondary hover:text-[#FBF4E8] hover:bg-[#0F1E3D] rounded-full min-h-[44px] flex items-center transition-colors"
               >
                 {item.label}
               </Link>

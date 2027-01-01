@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { IBM_Plex_Mono, Newsreader, Noto_Sans_Devanagari, Plus_Jakarta_Sans } from 'next/font/google';
+import { Eczar, IBM_Plex_Mono, Noto_Sans_Devanagari, Plus_Jakarta_Sans } from 'next/font/google';
 import './globals.css';
 import { getRequestLocale } from '@/lib/server-locale';
 import { DICTIONARY } from '@/lib/i18n';
@@ -8,10 +8,11 @@ import { SiteFooter } from '@/components/SiteFooter';
 import { DemoBanner } from '@/components/DemoBanner';
 import { getDataSourceBanner } from '@/server/dal';
 
-const newsreader = Newsreader({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-newsreader',
+// Rosetta's Eczar unifies high-contrast Indian Devanagari and Latin display authority.
+const eczar = Eczar({
+  subsets: ['latin', 'devanagari'],
+  weight: ['500', '600', '700', '800'],
+  variable: '--font-eczar',
   display: 'swap',
 });
 
@@ -84,7 +85,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       lang={locale}
       data-theme="light"
       suppressHydrationWarning
-      className={`${newsreader.variable} ${jakarta.variable} ${devanagari.variable} ${plexMono.variable}`}
+      className={`${eczar.variable} ${jakarta.variable} ${devanagari.variable} ${plexMono.variable}`}
     >
       <head>
         <meta name="color-scheme" content="light" />

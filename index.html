@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unheard India: voices woven into the pattern</title>
+  <meta name="description" content="An archive of crafts, languages and everyday work from across India, told in the patterns that carry them.">
+  <meta name="theme-color" content="#FFF3DE">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=Noto+Sans+Devanagari:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#archive">Skip to the archive</a>
+
+  <!-- Pattern library: every motif on the page is drawn here and referenced by id -->
+  <svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <pattern id="p-bagru" width="56" height="56" patternUnits="userSpaceOnUse">
+        <rect width="56" height="56" style="fill:var(--indigo)"/>
+        <circle cx="28" cy="28" r="9" style="fill:var(--saffron)"/>
+        <circle cx="28" cy="16" r="5" style="fill:var(--sindoor)"/>
+        <circle cx="28" cy="40" r="5" style="fill:var(--sindoor)"/>
+        <circle cx="16" cy="28" r="5" style="fill:var(--sindoor)"/>
+        <circle cx="40" cy="28" r="5" style="fill:var(--sindoor)"/>
+        <circle cx="28" cy="28" r="3" style="fill:var(--paper)"/>
+        <circle cx="0" cy="0" r="6" style="fill:var(--teal)"/>
+        <circle cx="56" cy="0" r="6" style="fill:var(--teal)"/>
+        <circle cx="0" cy="56" r="6" style="fill:var(--teal)"/>
+        <circle cx="56" cy="56" r="6" style="fill:var(--teal)"/>
+      </pattern>
+      <pattern id="p-assam" width="40" height="40" patternUnits="userSpaceOnUse">
+        <rect width="40" height="40" style="fill:var(--cream)"/>
+        <path d="M0 10 Q10 2 20 10 T40 10" fill="none" stroke-width="4" style="stroke:var(--sindoor)"/>
+        <path d="M0 30 Q10 22 20 30 T40 30" fill="none" stroke-width="4" style="stroke:var(--teal)"/>
+      </pattern>
+      <pattern id="p-satara" width="44" height="36" patternUnits="userSpaceOnUse">
+        <rect width="44" height="36" style="fill:var(--marigold)"/>
+        <path d="M0 36 L11 18 L22 36 L33 18 L44 36" fill="none" stroke-width="5" style="stroke:var(--ink)"/>
+        <path d="M0 0 L11 18 L22 0 L33 18 L44 0" fill="none" stroke-width="5" style="stroke:var(--teal)"/>
+      </pattern>
+      <pattern id="p-kutch" width="48" height="48" patternUnits="userSpaceOnUse">
+        <rect width="48" height="48" style="fill:var(--magenta)"/>
+        <circle cx="24" cy="24" r="13" fill="none" stroke-width="3" style="stroke:var(--marigold)"/>
+        <circle cx="24" cy="24" r="5" style="fill:var(--paper)"/>
+        <circle cx="0" cy="0" r="5" style="fill:var(--paper)"/>
+        <circle cx="48" cy="48" r="5" style="fill:var(--paper)"/>
+      </pattern>
+      <pattern id="p-kannur" width="30" height="30" patternUnits="userSpaceOnUse">
+        <rect width="30" height="30" style="fill:var(--paper)"/>
+        <rect x="0" y="0" width="30" height="5" style="fill:var(--marigold)"/>
+        <rect x="0" y="25" width="30" height="5" style="fill:var(--marigold)"/>
+        <circle cx="15" cy="15" r="4" style="fill:var(--teal)"/>
+      </pattern>
+      <pattern id="p-leh" width="40" height="30" patternUnits="userSpaceOnUse">
+        <rect width="40" height="30" style="fill:var(--mehndi)"/>
+        <path d="M0 22 L10 8 L20 22 L30 8 L40 22" fill="none" stroke-width="5" style="stroke:var(--paper)"/>
+        <path d="M0 30 L10 16 L20 30 L30 16 L40 30" fill="none" stroke-width="3" style="stroke:var(--marigold)"/>
+      </pattern>
+      <pattern id="p-jaali" width="64" height="64" patternUnits="userSpaceOnUse">
+        <rect width="64" height="64" style="fill:var(--indigo)"/>
+        <circle cx="32" cy="32" r="20" fill="none" stroke-width="5" style="stroke:var(--saffron)"/>
+        <circle cx="0" cy="0" r="12" fill="none" stroke-width="5" style="stroke:var(--saffron)"/>
+        <circle cx="64" cy="0" r="12" fill="none" stroke-width="5" style="stroke:var(--saffron)"/>
+        <circle cx="0" cy="64" r="12" fill="none" stroke-width="5" style="stroke:var(--saffron)"/>
+        <circle cx="64" cy="64" r="12" fill="none" stroke-width="5" style="stroke:var(--saffron)"/>
+      </pattern>
+    </defs>
+  </svg>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="#top" aria-label="Unheard India, home">
+        <svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true">
+          <circle cx="20" cy="20" r="19" style="fill:var(--saffron)"></circle>
+          <g style="fill:var(--sindoor)">
+            <circle cx="20" cy="9" r="5"></circle>
+            <circle cx="31" cy="20" r="5"></circle>
+            <circle cx="20" cy="31" r="5"></circle>
+            <circle cx="9" cy="20" r="5"></circle>
+          </g>
+          <circle cx="20" cy="20" r="5" style="fill:var(--indigo)"></circle>
+        </svg>
+        <span class="logo-text">unheard<span class="logo-hi" lang="hi">अनसुनी</span></span>
+      </a>
+      <nav class="primary-nav" aria-label="Primary">
+        <a href="#archive">Archive</a>
+        <a href="#patterns">Patterns</a>
+        <a href="#kolam">Make a kolam</a>
+        <a href="#languages">Languages</a>
+        <a href="#contribute">Contribute</a>
+      </nav>
+      <a class="btn btn-small" href="#contribute">Add a voice</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero: type-led, pattern-led -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1 id="hero-title">Voices woven into the pattern.</h1>
+          <p class="hero-lede">An archive of crafts, languages and everyday work from across India.</p>
+          <div class="hero-actions">
+            <a class="btn" href="#archive">Read the archive</a>
+            <a class="btn btn-ghost" href="#kolam">Draw a kolam</a>
+          </div>
+        </div>
+
+        <div class="stage" aria-hidden="false">
+          <svg class="stage-ring" viewBox="0 0 400 400" aria-hidden="true" focusable="false">
+            <defs>
+              <path id="ring-path" d="M200 200 m-178 0 a178 178 0 1 1 356 0 a178 178 0 1 1 -356 0"/>
+            </defs>
+            <text class="stage-ring-text">
+              <textPath href="#ring-path">Block print · Jaali · Kolam · Mirror work · Kasavu · Wool weave ·</textPath>
+            </text>
+          </svg>
+          <div class="stage-disc">
+            <img src="public/images/img-jaali.jpg" alt="Carved sandstone jaali screen casting patterned light on a stone floor" width="1200" height="800" fetchpriority="high">
+          </div>
+          <div class="stage-swatch" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Script marquee -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span>हिन्दी</span><span>मराठी</span><span>অসমীয়া</span><span>മലയാളം</span><span>தமிழ்</span><span>ગુજરાતી</span><span>हिन्दी</span><span>मराठी</span><span>অসমীয়া</span><span>മലയാളം</span><span>தமிழ்</span><span>ગુજરાતી</span>
+      </div>
+    </div>
+
+    <!-- Pattern library -->
+    <section class="patterns" id="patterns" aria-labelledby="patterns-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="patterns-title">Six motifs, six places</h2>
+          <p>Each region is drawn as the pattern its craft is known for. Open one to read the field note behind it.</p>
+        </div>
+
+        <div class="pattern-grid">
+          <button type="button" class="pattern-tile" data-story="bagru">
+            <svg class="pattern-fill" aria-hidden="true" focusable="false"><rect width="100%" height="100%" style="fill:url(#p-bagru)"/></svg>
+            <span class="pattern-label"><span class="pattern-craft">Block print</span><span class="pattern-place">Bagru, Rajasthan</span></span>
+          </button>
+          <button type="button" class="pattern-tile" data-story="assam">
+            <svg class="pattern-fill" aria-hidden="true" focusable="false"><rect width="100%" height="100%" style="fill:url(#p-assam)"/></svg>
+            <span class="pattern-label"><span class="pattern-craft">River stripe</span><span class="pattern-place">Dhemaji, Assam</span></span>
+          </button>
+          <button type="button" class="pattern-tile" data-story="satara">
+            <svg class="pattern-fill" aria-hidden="true" focusable="false"><rect width="100%" height="100%" style="fill:url(#p-satara)"/></svg>
+            <span class="pattern-label"><span class="pattern-craft">Zigzag border</span><span class="pattern-place">Satara, Maharashtra</span></span>
+          </button>
+          <button type="button" class="pattern-tile" data-story="kutch">
+            <svg class="pattern-fill" aria-hidden="true" focusable="false"><rect width="100%" height="100%" style="fill:url(#p-kutch)"/></svg>
+            <span class="pattern-label"><span class="pattern-craft">Mirror work</span><span class="pattern-place">Kutch, Gujarat</span></span>
+          </button>
+          <button type="button" class="pattern-tile" data-story="kannur">
+            <svg class="pattern-fill" aria-hidden="true" focusable="false"><rect width="100%" height="100%" style="fill:url(#p-kannur)"/></svg>
+            <span class="pattern-label"><span class="pattern-craft">Kasavu border</span><span class="pattern-place">Kannur, Kerala</span></span>
+          </button>
+          <button type="button" class="pattern-tile" data-story="leh">
+            <svg class="pattern-fill" aria-hidden="true" focusable="false"><rect width="100%" height="100%" style="fill:url(#p-leh)"/></svg>
+            <span class="pattern-label"><span class="pattern-craft">Wool weave</span><span class="pattern-place">Leh, Ladakh</span></span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Archive: field notes -->
+    <section class="archive" id="archive" aria-labelledby="archive-title">
+      <div class="container">
+        <div class="atlas-head">
+          <div>
+            <h2 id="archive-title">Field notes</h2>
+            <p>Filter by theme, then scroll the strip.</p>
+          </div>
+          <div class="rail-controls">
+            <button type="button" class="round-btn" id="rail-prev" aria-label="Previous notes"><svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H6M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <button type="button" class="round-btn" id="rail-next" aria-label="Next notes"><svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </div>
+        </div>
+
+        <div class="chips" role="group" aria-label="Filter notes by theme">
+          <button type="button" class="chip is-active" data-cat="all" aria-pressed="true">All</button>
+          <button type="button" class="chip" data-cat="craft" aria-pressed="false">Craft</button>
+          <button type="button" class="chip" data-cat="land" aria-pressed="false">River and land</button>
+          <button type="button" class="chip" data-cat="harvest" aria-pressed="false">Harvest</button>
+          <button type="button" class="chip" data-cat="language" aria-pressed="false">Language</button>
+        </div>
+
+        <div class="rail" id="rail" tabindex="0" aria-label="Field note cards">
+          <article class="card" data-cat="craft">
+            <svg class="card-strip" viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect width="400" height="40" style="fill:url(#p-bagru)"/></svg>
+            <div class="card-media"><img src="public/images/story-bagru.jpg" alt="Hand-carved wooden printing blocks beside folded indigo cotton" width="900" height="700" loading="lazy"></div>
+            <div class="card-body">
+              <h3><button type="button" class="card-title" data-story="bagru">The block remembers the hand</button></h3>
+              <p class="card-meta">Bagru, Rajasthan</p>
+              <button type="button" class="card-go" data-story="bagru" aria-label="Read: The block remembers the hand"><svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            </div>
+          </article>
+
+          <article class="card" data-cat="land">
+            <svg class="card-strip" viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect width="400" height="40" style="fill:url(#p-assam)"/></svg>
+            <div class="card-media"><img src="public/images/story-assam.jpg" alt="A handwritten ledger and brass tea cup beside a window overlooking a river" width="900" height="700" loading="lazy"></div>
+            <div class="card-body">
+              <h3><button type="button" class="card-title" data-story="assam">The ledger at the river bend</button></h3>
+              <p class="card-meta">Dhemaji, Assam</p>
+              <button type="button" class="card-go" data-story="assam" aria-label="Read: The ledger at the river bend"><svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            </div>
+          </article>
+
+          <article class="card" data-cat="harvest">
+            <svg class="card-strip" viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect width="400" height="40" style="fill:url(#p-satara)"/></svg>
+            <div class="card-media"><img src="public/images/story-maharashtra.jpg" alt="Red chillies and millet drying on a jute mat on a sunlit terrace" width="900" height="700" loading="lazy"></div>
+            <div class="card-body">
+              <h3><button type="button" class="card-title" data-story="satara">Chillies on the terrace</button></h3>
+              <p class="card-meta">Satara, Maharashtra</p>
+              <button type="button" class="card-go" data-story="satara" aria-label="Read: Chillies on the terrace"><svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            </div>
+          </article>
+
+          <article class="card card-nophoto" data-cat="craft">
+            <svg class="card-strip" viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect width="400" height="40" style="fill:url(#p-kutch)"/></svg>
+            <div class="card-body card-body-tall">
+              <h3><button type="button" class="card-title" data-story="kutch">The bell in the lane</button></h3>
+              <p class="card-meta">Kutch, Gujarat</p>
+              <p class="card-excerpt">Bell metal refuses to be hurried. A good vessel hums long after the hand has left it.</p>
+              <button type="button" class="card-go" data-story="kutch" aria-label="Read: The bell in the lane"><svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            </div>
+          </article>
+
+          <article class="card card-nophoto" data-cat="language">
+            <svg class="card-strip" viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect width="400" height="40" style="fill:url(#p-kannur)"/></svg>
+            <div class="card-body card-body-tall">
+              <h3><button type="button" class="card-title" data-story="kannur">Two scripts on one wall</button></h3>
+              <p class="card-meta">Kannur, Kerala</p>
+              <p class="card-excerpt">A Tamil notice painted over a Malayalam one, both showing through in the rain.</p>
+              <button type="button" class="card-go" data-story="kannur" aria-label="Read: Two scripts on one wall"><svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            </div>
+          </article>
+
+          <article class="card card-nophoto" data-cat="craft">
+            <svg class="card-strip" viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect width="400" height="40" style="fill:url(#p-leh)"/></svg>
+            <div class="card-body card-body-tall">
+              <h3><button type="button" class="card-title" data-story="leh">Looms in the cold</button></h3>
+              <p class="card-meta">Leh, Ladakh</p>
+              <p class="card-excerpt">In November the weaving moves indoors, close to the stove, and the pattern is counted aloud.</p>
+              <button type="button" class="card-go" data-story="leh" aria-label="Read: Looms in the cold"><svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            </div>
+          </article>
+        </div>
+        <p class="empty-state" id="empty-state" hidden>No notes under this theme yet. More are being gathered.</p>
+      </div>
+    </section>
+
+    <!-- Kolam maker -->
+    <section class="kolam" id="kolam" aria-labelledby="kolam-title">
+      <div class="container kolam-grid">
+        <div class="kolam-copy">
+          <h2 id="kolam-title">Draw a kolam on the grid.</h2>
+          <p>Kolams are drawn each morning in rice flour, joining dots into loops that never lift the hand. Click the dots in any order to trace your own.</p>
+          <div class="kolam-actions">
+            <button type="button" class="btn btn-ghost btn-small" id="kolam-undo">Undo</button>
+            <button type="button" class="btn btn-ghost btn-small" id="kolam-clear">Clear</button>
+            <button type="button" class="btn btn-small" id="kolam-save">Save as SVG</button>
+          </div>
+          <p class="kolam-status" id="kolam-status" role="status" aria-live="polite">Start anywhere.</p>
+        </div>
+        <div class="kolam-board">
+          <svg id="kolam-svg" viewBox="0 0 600 600" role="img" aria-label="Kolam drawing grid. Click dots to trace a line.">
+            <polyline id="kolam-line" class="kolam-line" points="" fill="none"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Languages -->
+    <section class="languages" id="languages" aria-labelledby="languages-title">
+      <div class="container languages-grid">
+        <div>
+          <h2 id="languages-title">Read it in the script it was spoken in.</h2>
+          <p>Notes are kept in their own letters and never flattened into English first. These are the scripts already on the shelf.</p>
+        </div>
+        <ul class="script-cloud" aria-label="Languages represented in the archive">
+          <li lang="hi"><span>हिन्दी</span><small>Hindi</small></li>
+          <li lang="mr"><span>मराठी</span><small>Marathi</small></li>
+          <li lang="as"><span>অসমীয়া</span><small>Assamese</small></li>
+          <li lang="ml"><span>മലയാളം</span><small>Malayalam</small></li>
+          <li lang="ta"><span>தமிழ்</span><small>Tamil</small></li>
+          <li lang="gu"><span>ગુજરાતી</span><small>Gujarati</small></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Contribute -->
+    <section class="contribute" id="contribute" aria-labelledby="contribute-title">
+      <div class="container">
+        <div class="steps">
+          <div class="step"><span class="step-num">1</span><p>Notice something small in your town.</p></div>
+          <div class="step"><span class="step-num">2</span><p>Write it down in the language you heard it.</p></div>
+          <div class="step"><span class="step-num">3</span><p>Prepare the note below and keep a copy.</p></div>
+        </div>
+
+        <div class="contribute-panel">
+          <div class="contribute-copy">
+            <h2 id="contribute-title">Add a voice from your place.</h2>
+            <p>No polish needed. Tell us what you saw, where, and in which language it was said.</p>
+          </div>
+          <form class="note-form" id="note-form" novalidate>
+            <div class="field-row">
+              <div class="field">
+                <label for="f-name">Your name</label>
+                <input id="f-name" name="name" type="text" autocomplete="name" required placeholder="As you would like it printed">
+              </div>
+              <div class="field">
+                <label for="f-place">Town and state</label>
+                <input id="f-place" name="place" type="text" required placeholder="Satara, Maharashtra">
+              </div>
+            </div>
+            <div class="field">
+              <label for="f-language">Language of the voice</label>
+              <input id="f-language" name="language" type="text" required placeholder="Marathi, Kutchi, Assamese">
+            </div>
+            <div class="field">
+              <label for="f-story">What did you hear or notice?</label>
+              <textarea id="f-story" name="story" rows="4" required placeholder="Begin anywhere."></textarea>
+            </div>
+
+            <p class="form-error" id="form-error" role="alert" hidden>Please fill in your name, place, language and note before preparing it.</p>
+            <button type="submit" class="btn btn-dark">Prepare my note</button>
+
+            <div class="prepared" id="prepared" hidden>
+              <p>Nothing is sent from this page. Copy the note and keep it, or pass it along to the archive.</p>
+              <textarea id="prepared-text" rows="6" readonly aria-label="Prepared note"></textarea>
+              <div class="prepared-actions">
+                <button type="button" class="btn btn-ghost btn-small" id="copy-btn">Copy note</button>
+                <span class="copy-status" id="copy-status" role="status" aria-live="polite"></span>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq" aria-labelledby="faq-title">
+      <div class="container faq-grid">
+        <h2 id="faq-title">About the archive</h2>
+        <div class="faq-list">
+          <details>
+            <summary>Who writes the field notes?</summary>
+            <p>Notes are drafted from reporting and from contributions. Every note names the place and the language it was heard in, and is checked with the people it describes before it is published.</p>
+          </details>
+          <details>
+            <summary>Why are some scripts shown without translation?</summary>
+            <p>A word in its own script carries more than its English meaning. Translations sit beside the original, so readers who know the script can read it first.</p>
+          </details>
+          <details>
+            <summary>Can I send a correction?</summary>
+            <p>Yes. Use the contribute form and describe what is wrong. Corrections are read and acknowledged, and the note is updated where the change is confirmed.</p>
+          </details>
+          <details>
+            <summary>Is the form sent anywhere?</summary>
+            <p>No. In this version the form only prepares a note in your browser. You copy it and pass it on yourself.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <p class="footer-title">unheard india</p>
+        <p class="footer-hi" lang="hi">अनसुनी: एक भीड़ नहीं, एक आवाज़</p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="#archive">Archive</a>
+        <a href="#patterns">Patterns</a>
+        <a href="#kolam">Make a kolam</a>
+        <a href="#languages">Languages</a>
+        <a href="#contribute">Contribute</a>
+      </nav>
+      <p class="colophon">An independent archive of everyday India. Set in Bricolage Grotesque, Inter and Noto Sans Devanagari.</p>
+    </div>
+  </footer>
+
+  <dialog class="reader" id="reader" aria-labelledby="reader-title">
+    <div class="reader-inner">
+      <div class="reader-top">
+        <span class="reader-place" id="reader-place"></span>
+        <button type="button" class="reader-close" id="reader-close">Close</button>
+      </div>
+      <h2 id="reader-title"></h2>
+      <div class="reader-text" id="reader-text"></div>
+      <div class="reader-foot">
+        <span id="reader-language"></span>
+        <span>Field note</span>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
